@@ -35,7 +35,7 @@
     color-scheme:light;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scrollbar-color:#b4b0a1 #f3f2ee}
+  html{-webkit-text-size-adjust:100%;scrollbar-color:#b4b0a1 #f3f2ee;overflow-x:clip}
   html.modal-open{overflow:hidden}
   body{
     margin:0;min-height:100vh;display:flex;flex-direction:column;
@@ -133,15 +133,81 @@
   .thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 
   /* ---------- home ---------- */
-  .hero{text-align:center;padding-block:72px 0}
-  .hero h1{font-size:clamp(2rem,5.5vw,3.4rem)}
-  .cta-row{margin-top:34px;display:flex;gap:16px 30px;justify-content:center;align-items:center;flex-wrap:wrap}
-  .hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1080px;margin:56px auto 0;text-decoration:none}
-  .hero-strip .thumb{border:1px solid var(--line);border-radius:6px;transition:transform 200ms var(--ease-out),border-color 200ms ease}
-  .hero-strip:focus-visible{outline:none}
-  .hero-strip:focus-visible .thumb{outline:2px solid var(--maroon);outline-offset:3px}
+  .hero{text-align:center;padding-block:52px 0}
+  .hero h1{font-size:clamp(2.25rem,6.4vw,4.25rem)}
+  .hero .tag{margin-top:14px}
+  .cta-row{margin-top:40px;display:flex;gap:16px 30px;justify-content:center;align-items:center;flex-wrap:wrap}
   .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;max-width:1000px;margin:80px auto 0;text-align:center}
   .pillars p{margin:10px auto 0;max-width:34ch;font-size:.984rem;line-height:1.65}
+
+  /* ---------- the reel: the lab's games, running ---------- */
+  /* One slide is centered and its neighbours show at the sides, so the row reads as something to swipe. */
+  .reel{
+    --slide-w:max(280px, min(840px, 76vw, calc((100svh - 492px) * 1.7778)));
+    margin-top:36px;
+  }
+  .reel-track{
+    display:flex;gap:22px;margin:0;padding:0 calc(50% - var(--slide-w) / 2);list-style:none;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .reel-track::-webkit-scrollbar{display:none}
+  .reel-slide{flex:0 0 var(--slide-w);min-width:0;scroll-snap-align:center}
+  .reel-open{
+    appearance:none;display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;
+    font:inherit;color:inherit;text-align:left;border-radius:6px;
+  }
+  .reel-open .thumb{border:1px solid var(--line);border-radius:6px}
+  .thumb video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 220ms var(--ease-out)}
+  .thumb video.ready{opacity:1}
+  .reel-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 20px;padding:14px 2px 0}
+  .reel-title{
+    font-family:var(--display);font-weight:600;font-size:clamp(1.125rem,2.4vw,1.5rem);line-height:1.15;
+    letter-spacing:.03em;text-transform:uppercase;color:var(--ink);
+  }
+  .reel-hook{grid-column:1;color:var(--mid);font-size:.9375rem;line-height:1.45}
+  .reel-cue{
+    grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 18px;border-radius:4px;
+    background:var(--maroon);color:#fff;
+    font-family:var(--display);font-weight:600;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+    transition:background-color 150ms ease;
+  }
+  .reel-cue svg{width:9px;height:10px;flex:none}
+  .reel-slide.clone{cursor:pointer}
+  .reel.js .reel-slide{opacity:.34;transition:opacity 260ms var(--ease-out)}
+  .reel.js .reel-slide.on{opacity:1}
+  .reel.js .reel-slide:not(.on) .reel-cue{visibility:hidden}
+
+  /* The line under the reel: one station per project, Mini Metro style. It is also the reel's clock. */
+  .line-row{display:flex;align-items:flex-start;gap:20px;width:min(100%, max(var(--slide-w), 940px));margin:30px auto 0;container:line / inline-size}
+  .reel:not(.js) .line-row{display:none}
+  .line{position:relative;flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+  .line::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:9px;height:4px;border-radius:2px;background:var(--limestone)}
+  .line-fill{position:absolute;top:9px;left:0;height:4px;border-radius:2px;background:var(--c,var(--maroon));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+  .stop{
+    appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;
+    margin:0;padding:0 4px 4px;border:0;background:none;cursor:pointer;color:var(--mid);
+    font-family:var(--display);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance;
+    transition:color 150ms ease;
+  }
+  .stop .dot{
+    position:relative;z-index:1;width:22px;height:22px;border-radius:50%;flex:none;
+    background:var(--paper);border:4px solid var(--ink);
+    transition:background-color 180ms ease,transform 200ms var(--ease-out);
+  }
+  .stop[aria-current="true"]{color:var(--ink);font-weight:600}
+  .stop[aria-current="true"] .dot{background:var(--c,var(--maroon))}
+  .stop:focus-visible{outline:none}
+  .stop:focus-visible .dot{outline:2px solid var(--maroon);outline-offset:3px}
+  .reel-toggle{
+    appearance:none;flex:none;width:40px;height:40px;margin-top:-9px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    background:var(--paper);border:1px solid var(--line);color:var(--ink);
+    transition:border-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out);
+  }
+  .reel-toggle svg{width:12px;height:12px}
+  .reel-toggle .i-play{display:none}
+  .reel-toggle[aria-pressed="true"] .i-play{display:block}
+  .reel-toggle[aria-pressed="true"] .i-pause{display:none}
 
   /* ---------- showcase ---------- */
   /* seven projects: full rows of four, and the last row centered under them */
@@ -242,17 +308,55 @@
   /* ---------- cabinet dialog ---------- */
   .cab{
     padding:0;border:0;border-radius:8px;overflow:hidden;
-    width:min(760px, calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);
+    width:min(880px, calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);
     background:var(--paper);color:var(--body);
     box-shadow:0 24px 64px rgba(32,32,32,.32);
   }
   .cab[open]{display:flex;flex-direction:column}
   .cab::backdrop{background:rgba(32,32,32,.62)}
   .cab-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+  /* The screen holds a row of slides: the playable demo first, then footage from the real game. Swipe, or use the line below. */
   .screen{position:relative;aspect-ratio:16/9;background:#ece9e1;overflow:hidden}
-  .screen > img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-  .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 200ms var(--ease-out)}
-  .screen iframe.ready{opacity:1}
+  .slides{
+    position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  }
+  .slides::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;min-width:0;overflow:hidden;scroll-snap-align:center;scroll-snap-stop:always}
+  .slide > img,.slide > video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+  .slide.is-demo > img{object-fit:cover}
+  .slide iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 200ms var(--ease-out)}
+  .slide iframe.ready{opacity:1}
+  .yt{
+    appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;cursor:pointer;
+    display:grid;place-items:center;background:#ece9e1;color:var(--ink);font:inherit;text-decoration:none;
+  }
+  .yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .yt-play{
+    position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 26px;border-radius:4px;
+    background:var(--maroon);color:#fff;
+    font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;
+    transition:background-color 150ms ease;
+  }
+  .yt-play svg{width:11px;height:12px;flex:none}
+  .yt:hover .yt-play{background:var(--maroon-dark)}
+  .yt:focus-visible{outline:none}
+  .yt:focus-visible .yt-play{outline:2px solid #fff;outline-offset:3px}
+
+  /* the viewer's own line: one station per slide, in the project's colour */
+  .cab-line{display:flex;align-items:center;gap:14px;padding:16px 28px 0}
+  .cab-line .line{flex:0 1 calc(var(--n) * 84px)}
+  .cab-line .stop{padding-bottom:0}
+  .slide-label{
+    margin-left:auto;font-family:var(--display);font-weight:500;font-size:.8125rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);white-space:nowrap;
+  }
+  .step{
+    appearance:none;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    background:var(--paper);border:1px solid var(--line);color:var(--ink);
+    transition:border-color 150ms ease,color 150ms ease,opacity 150ms ease,transform 160ms var(--ease-out);
+  }
+  .step svg{width:14px;height:14px}
+  .step:disabled{opacity:.35;cursor:default}
   .close{
     position:absolute;top:12px;right:12px;z-index:3;
     width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
@@ -277,11 +381,14 @@
   @media (hover:hover) and (pointer:fine){
     .cabinet:hover{border-color:var(--maroon)}
     .cabinet:hover .cue{text-decoration-color:var(--maroon)}
-    .hero-strip:hover .thumb{border-color:var(--maroon)}
+    .reel-slide.on .reel-open:hover .thumb{border-color:var(--maroon)}
+    .reel-slide.on .reel-open:hover .reel-cue{background:var(--maroon-dark)}
+    .stop:hover{color:var(--ink)}
+    .reel-toggle:hover,.step:not(:disabled):hover{border-color:var(--maroon);color:var(--maroon)}
   }
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
     .cabinet:hover{transform:translateY(-3px)}
-    .hero-strip:hover .thumb{transform:translateY(-3px)}
+    .stop:hover .dot{transform:scale(1.12)}
   }
   @supports selector(:has(*)){
     .open:focus-visible{outline:none}
@@ -292,7 +399,7 @@
   @media (prefers-reduced-motion:no-preference){
     .page.active{animation:page-in 180ms var(--ease-out)}
     .btn:active,.copy-btn:active{transform:scale(.97)}
-    .close:active{transform:scale(.94)}
+    .close:active,.reel-toggle:active,.step:not(:disabled):active{transform:scale(.94)}
     @keyframes page-in{from{opacity:0}}
   }
 
@@ -300,6 +407,10 @@
   @media (max-width:1039px){
     .grid > .cabinet{flex-basis:calc((100% - 24px) / 2)}
     .collab-list{max-width:560px;margin-inline:auto}
+  }
+  /* when seven names no longer fit under seven stations, the slide caption carries the name instead */
+  @container line (max-width:719px){
+    .stop-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   }
   @media (max-width:760px){
     .pillars{grid-template-columns:1fr;gap:30px;margin-top:64px}
@@ -311,9 +422,18 @@
     .mast-inner{justify-content:center;padding-block:10px 0;row-gap:2px}
     .lockup img{width:38px;height:38px}
     .nav{justify-content:center;gap:0 20px}
-    .hero{padding-block:52px 0}
+    .hero{padding-block:40px 0}
     .page-head{padding-block:48px 32px}
-    .hero-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:44px}
+    .reel{--slide-w:86vw;margin-top:28px}
+    .reel-track{gap:12px}
+    .reel-cap{grid-template-columns:minmax(0,1fr);padding-top:12px}
+    .reel-cue{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
+    .line-row{gap:14px;margin-top:22px}
+    .stop .dot{width:18px;height:18px;border-width:3px}
+    .line::before,.line-fill{top:7px}
+    .reel-toggle{margin-top:-11px}
+    .cab-line{padding:14px 20px 0;gap:10px}
+    .cab-line .line{flex-basis:calc(var(--n) * 56px)}
     .grid{gap:18px}
     .grid > .cabinet{flex-basis:100%}
     .collab-list{gap:28px 12px}
@@ -332,11 +452,11 @@
     .cab-body{padding:20px 20px calc(28px + env(safe-area-inset-bottom, 0px))}
     .cab-body h2{font-size:1.5rem;padding-right:8px}
   }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--paper)}
 </style>
 <noscript><style>.page{display:block}</style></noscript>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="uni-bar">
@@ -360,45 +480,132 @@
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main">
 
   <!-- ============ HOME ============ -->
   <section class="page" id="page-home" aria-labelledby="home-title">
-    <div class="hero">
+    <div class="wrap hero">
       <h1 id="home-title" class="page-title" tabindex="-1">Texas A&amp;M Game Lab</h1>
-      <div class="rule" aria-hidden="true"></div>
       <p class="tag">Games and XR research for health, learning, and creative expression.</p>
+    </div>
+
+    <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="Current projects">
+      <ul class="reel-track" id="reel-track">
+        <li class="reel-slide" data-id="creative-care" style="--c:#f2b21c" role="group" aria-roledescription="slide" aria-label="1 of 7">
+          <button class="reel-open" type="button" data-open="creative-care" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/creative-care.webp" alt="" width="1280" height="720"><video data-src="assets/clips/creative-care-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="reel-cap">
+              <span class="reel-title">Creative Care</span>
+              <span class="reel-hook">XR reminiscence therapy for older adults</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="eye-rehab" style="--c:#2e6fd8" role="group" aria-roledescription="slide" aria-label="2 of 7">
+          <button class="reel-open" type="button" data-open="eye-rehab" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/eye-rehab.webp" alt="" width="1080" height="608"><video data-src="assets/clips/eye-rehab-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="reel-cap">
+              <span class="reel-title">Eye Rehab</span>
+              <span class="reel-hook">Game-based vision rehabilitation</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="xr-piano" style="--c:#7d53c8" role="group" aria-roledescription="slide" aria-label="3 of 7">
+          <button class="reel-open" type="button" data-open="xr-piano" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/xr-piano.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/clips/xr-piano-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="reel-cap">
+              <span class="reel-title">XR Piano / 88 Dimension</span>
+              <span class="reel-hook">Mixed-reality jazz improvisation</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="lob-game" style="--c:#ee8a1f" role="group" aria-roledescription="slide" aria-label="4 of 7">
+          <button class="reel-open" type="button" data-open="lob-game" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/lob-game.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/clips/lob-game-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="reel-cap">
+              <span class="reel-title">LOB Game</span>
+              <span class="reel-hook">Strategy game for construction education</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="social-media-literacy" style="--c:#e0443a" role="group" aria-roledescription="slide" aria-label="5 of 7">
+          <button class="reel-open" type="button" data-open="social-media-literacy" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/social-media-literacy.webp" alt="" width="1280" height="720" loading="lazy"></span>
+            <span class="reel-cap">
+              <span class="reel-title">Social Media Literacy</span>
+              <span class="reel-hook">Recognizing manipulation in the feed</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="math-education" style="--c:#13998f" role="group" aria-roledescription="slide" aria-label="6 of 7">
+          <button class="reel-open" type="button" data-open="math-education" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/math-education.webp" alt="" width="1545" height="869" loading="lazy"></span>
+            <span class="reel-cap">
+              <span class="reel-title">Math Education Game</span>
+              <span class="reel-hook">Game-based math learning</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+        <li class="reel-slide" data-id="duorehab" style="--c:#2e9e57" role="group" aria-roledescription="slide" aria-label="7 of 7">
+          <button class="reel-open" type="button" data-open="duorehab" aria-haspopup="dialog">
+            <span class="thumb"><img src="assets/projects/duorehab.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/clips/duorehab-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+            <span class="reel-cap">
+              <span class="reel-title">DuoRehab</span>
+              <span class="reel-hook">Rehab moves you act out, like Just Dance</span>
+              <span class="reel-cue"><svg class="play-icon" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>Play the demo</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+      <div class="wrap">
+        <div class="line-row">
+          <ol class="line" id="reel-line" style="--n:7" aria-label="Choose a project">
+          <li><button class="stop" type="button" data-go="0" style="--c:#f2b21c"><span class="dot" aria-hidden="true"></span><span class="stop-name">Creative Care</span></button></li>
+          <li><button class="stop" type="button" data-go="1" style="--c:#2e6fd8"><span class="dot" aria-hidden="true"></span><span class="stop-name">Eye Rehab</span></button></li>
+          <li><button class="stop" type="button" data-go="2" style="--c:#7d53c8"><span class="dot" aria-hidden="true"></span><span class="stop-name">XR Piano / 88 Dimension</span></button></li>
+          <li><button class="stop" type="button" data-go="3" style="--c:#ee8a1f"><span class="dot" aria-hidden="true"></span><span class="stop-name">LOB Game</span></button></li>
+          <li><button class="stop" type="button" data-go="4" style="--c:#e0443a"><span class="dot" aria-hidden="true"></span><span class="stop-name">Social Media Literacy</span></button></li>
+          <li><button class="stop" type="button" data-go="5" style="--c:#13998f"><span class="dot" aria-hidden="true"></span><span class="stop-name">Math Education Game</span></button></li>
+          <li><button class="stop" type="button" data-go="6" style="--c:#2e9e57"><span class="dot" aria-hidden="true"></span><span class="stop-name">DuoRehab</span></button></li>
+          </ol>
+          <button class="reel-toggle" id="reel-toggle" type="button" aria-pressed="false" aria-label="Pause the reel">
+            <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1l8.5 5-8.5 5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
       <div class="cta-row">
         <a class="btn" href="#showcase" data-page="showcase">View the Showcase</a>
         <a class="link-quiet" href="#about" data-page="about">About the Game Lab</a>
       </div>
-    </div>
 
-    <a class="hero-strip" href="#showcase" data-page="showcase" aria-label="View the showcase">
-      <span class="thumb"><img src="assets/projects/duorehab.webp" alt="" width="1280" height="720"></span>
-      <span class="thumb"><img src="assets/projects/lob-game.webp" alt="" width="1280" height="720"></span>
-      <span class="thumb"><img src="assets/projects/social-media-literacy.webp" alt="" width="1280" height="720"></span>
-      <span class="thumb"><img src="assets/projects/eye-rehab.webp" alt="" width="1080" height="608"></span>
-    </a>
-
-    <div class="pillars">
-      <div>
-        <h2 class="section-h">Health</h2>
-        <p>Games and virtual reality for rehabilitation, therapy, and wellbeing.</p>
-      </div>
-      <div>
-        <h2 class="section-h">Learning</h2>
-        <p>Interactive experiences that build real skills, from construction management to media literacy.</p>
-      </div>
-      <div>
-        <h2 class="section-h">XR</h2>
-        <p>Mixed-reality research that brings play into physical spaces, instruments, and movement.</p>
+      <div class="pillars">
+        <div>
+          <h2 class="section-h">Health</h2>
+          <p>Games and virtual reality for rehabilitation, therapy, and wellbeing.</p>
+        </div>
+        <div>
+          <h2 class="section-h">Learning</h2>
+          <p>Interactive experiences that build real skills, from construction management to media literacy.</p>
+        </div>
+        <div>
+          <h2 class="section-h">XR</h2>
+          <p>Mixed-reality research that brings play into physical spaces, instruments, and movement.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="page" id="page-about" aria-labelledby="about-title">
+  <section class="page wrap" id="page-about" aria-labelledby="about-title">
     <div class="page-head">
       <h1 class="page-title" id="about-title" tabindex="-1">About the Game Lab</h1>
       <div class="rule" aria-hidden="true"></div>
@@ -437,8 +644,6 @@
         <li><a class="collab" href="https://www.softinteraction.com"><span class="collab-mark"><img class="wordmark" src="assets/collaborators/soft-interaction-lab.png" alt="" width="300" height="108" loading="lazy"></span><span class="collab-name">Soft Interaction Lab</span></a></li>
         <li><a class="collab" href="https://regal.umd.edu/"><span class="collab-mark"><img class="wordmark" src="assets/collaborators/regal-lab.png" alt="" width="301" height="63" loading="lazy"></span><span class="collab-name">REGAL Lab</span></a></li>
         <li><a class="collab" href="https://pvfa.tamu.edu/staff/alessandro-fadini/"><span class="collab-mark"><img class="face" src="assets/collaborators/alessandro-fadini.webp" alt="" width="88" height="88" loading="lazy"></span><span class="collab-name">Dr. Alessandro Fadini</span></a></li>
-        <li><a class="collab" href="https://www.arch.tamu.edu/directory/h-david-jeong/"><span class="collab-mark"><img class="face" src="assets/collaborators/h-david-jeong.webp" alt="" width="88" height="88" loading="lazy"></span><span class="collab-name">Dr. H. David Jeong</span></a></li>
-        <li><a class="collab" href="https://www.arch.tamu.edu/directory/zofia-k-rybkowski/"><span class="collab-mark"><img class="face" src="assets/collaborators/zofia-rybkowski.webp" alt="" width="88" height="88" loading="lazy"></span><span class="collab-name">Dr. Zofia Rybkowski</span></a></li>
         <li><a class="collab" href="https://lutang.org/"><span class="collab-mark"><img class="face" src="assets/collaborators/lu-tang.webp" alt="" width="88" height="88" loading="lazy"></span><span class="collab-name">Dr. Lu Tang</span></a></li>
       </ul>
     </div>
@@ -450,7 +655,7 @@
   </section>
 
   <!-- ============ SHOWCASE ============ -->
-  <section class="page" id="page-showcase" aria-labelledby="showcase-title">
+  <section class="page wrap" id="page-showcase" aria-labelledby="showcase-title">
     <div class="page-head">
       <h1 class="page-title" id="showcase-title" tabindex="-1">Current Projects</h1>
       <div class="rule" aria-hidden="true"></div>
@@ -458,7 +663,7 @@
 
     <ul class="grid">
       <li class="cabinet">
-        <div class="thumb"><img src="assets/projects/creative-care.webp" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="thumb"><img src="assets/projects/creative-care.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/clips/creative-care-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="meta">
           <h2 class="card-title"><button class="open" type="button" data-open="creative-care" aria-haspopup="dialog">Creative Care</button></h2>
           <p>XR reminiscence therapy for older adults</p>
@@ -469,7 +674,7 @@
         </div>
       </li>
       <li class="cabinet">
-        <div class="thumb"><img src="assets/projects/eye-rehab.webp" alt="Eye Rehab screenshot of the Carrot Snowdown level in a snowy forest" width="1080" height="608" loading="lazy"></div>
+        <div class="thumb"><img src="assets/projects/eye-rehab.webp" alt="Eye Rehab screenshot of the Carrot Snowdown level in a snowy forest" width="1080" height="608" loading="lazy"><video data-src="assets/clips/eye-rehab-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="meta">
           <h2 class="card-title"><button class="open" type="button" data-open="eye-rehab" aria-haspopup="dialog">Eye Rehab</button></h2>
           <p>Game-based vision rehabilitation</p>
@@ -479,7 +684,7 @@
         </div>
       </li>
       <li class="cabinet">
-        <div class="thumb"><img src="assets/projects/xr-piano.webp" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="thumb"><img src="assets/projects/xr-piano.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/clips/xr-piano-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="meta">
           <h2 class="card-title"><button class="open" type="button" data-open="xr-piano" aria-haspopup="dialog">XR Piano / 88 Dimension</button></h2>
           <p>Mixed-reality jazz improvisation</p>
@@ -490,7 +695,7 @@
         </div>
       </li>
       <li class="cabinet">
-        <div class="thumb"><img src="assets/projects/lob-game.webp" alt="LOB Game screenshot of cranes and excavators laying pipe on a job site" width="1280" height="720" loading="lazy"></div>
+        <div class="thumb"><img src="assets/projects/lob-game.webp" alt="LOB Game screenshot of cranes and excavators laying pipe on a job site" width="1280" height="720" loading="lazy"><video data-src="assets/clips/lob-game-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="meta">
           <h2 class="card-title"><button class="open" type="button" data-open="lob-game" aria-haspopup="dialog">LOB Game</button></h2>
           <p>Strategy game for construction education</p>
@@ -522,7 +727,7 @@
         </div>
       </li>
       <li class="cabinet">
-        <div class="thumb"><img src="assets/projects/duorehab.webp" alt="DuoRehab session results screen with Perfect, Good, and Miss scores" width="1280" height="720" loading="lazy"></div>
+        <div class="thumb"><img src="assets/projects/duorehab.webp" alt="DuoRehab session results screen with Perfect, Good, and Miss scores" width="1280" height="720" loading="lazy"><video data-src="assets/clips/duorehab-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="meta">
           <h2 class="card-title"><button class="open" type="button" data-open="duorehab" aria-haspopup="dialog">DuoRehab</button></h2>
           <p>Rehab moves you act out, like Just Dance</p>
@@ -535,7 +740,7 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="page" id="page-contact" aria-labelledby="contact-title">
+  <section class="page wrap" id="page-contact" aria-labelledby="contact-title">
     <div class="page-head">
       <h1 class="page-title" id="contact-title" tabindex="-1">Get in Touch</h1>
       <div class="rule" aria-hidden="true"></div>
@@ -570,6 +775,13 @@
   </button>
   <div class="cab-scroll">
     <div class="screen" id="cab-screen">
+      <div class="slides" id="cab-slides"></div>
+    </div>
+    <div class="cab-line" id="cab-line" hidden>
+      <button class="step" id="cab-prev" type="button" aria-label="Previous"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button>
+      <div class="line" id="cab-stops" role="tablist" aria-label="Demo and footage"></div>
+      <button class="step" id="cab-next" type="button" aria-label="Next"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button>
+      <span class="slide-label" id="cab-label" aria-live="polite"></span>
     </div>
     <div class="cab-body">
       <h2 id="cab-title"></h2>
@@ -585,58 +797,93 @@
 (function(){
   'use strict';
 
-  /* Project copy comes from the lab's own descriptions. */
+  /* Project copy comes from the lab's own descriptions.
+     media: footage from the real game, shown after the playable demo. Clips are short silent loops. */
   var PROJECTS={
-    'creative-care':{title:'Creative Care',hook:'XR reminiscence therapy for older adults',
+    'creative-care':{title:'Creative Care',hook:'XR reminiscence therapy for older adults',color:'#f2b21c',
       blurb:'Familiar scenes, music, and memory prompts rebuilt as gentle interactive spaces, designed to support reminiscence therapy for older adults.',
       words:'An immersive photo experience: in XR you keep sight of your own surroundings, then step inside a personal photograph and talk about your past from within it. Reminiscence practice built for elders.',
       collabs:[{name:'Soft Interaction Lab',url:'https://www.softinteraction.com'}],
       game:'games/step.html',
-      howto:'Tap the photo to step inside it. Drag or use the arrow keys to look around, then tap the three moments it holds.'},
-    'eye-rehab':{title:'Eye Rehab',hook:'Game-based vision rehabilitation',
+      howto:'Tap the photo to step inside it. Drag or use the arrow keys to look around, then tap the three moments it holds.',
+      media:[{"kind":"clip","src":"assets/clips/creative-care-1.mp4","poster":"assets/clips/creative-care-1.webp","label":"Place it in the projector","alt":"Creative Care footage from the headset: a photo of a hot air balloon stands in the projector, with the countryside it shows all around"},{"kind":"clip","src":"assets/clips/creative-care-2.mp4","poster":"assets/clips/creative-care-2.webp","label":"Step in to the place it shows","alt":"Creative Care footage from the headset: looking out over fields while a hot air balloon drifts across the sky"}]},
+    'eye-rehab':{title:'Eye Rehab',hook:'Game-based vision rehabilitation',color:'#2e6fd8',
       blurb:'Vision-training exercises redesigned as playable levels, with performance measured across every session.',
       words:'Eye-tracking VR on the Pico 4, training saccades and smooth pursuit for patients with sixth-nerve palsy.',
       game:'games/follow.html',
-      howto:'In the demo your pointer stands in for your eyes. Keep it on the moving light with a mouse, a finger, or the arrow keys.'},
-    'xr-piano':{title:'XR Piano / 88 Dimension',hook:'Mixed-reality jazz improvisation',
+      howto:'In the demo your pointer stands in for your eyes. Keep it on the moving light with a mouse, a finger, or the arrow keys.',
+      media:[{"kind":"clip","src":"assets/clips/eye-rehab-2.mp4","poster":"assets/clips/eye-rehab-2.webp","label":"Gazing and fishing","alt":"Eye Rehab gameplay in VR: fish ponds on a green hill, with the rod following the player's gaze"},{"kind":"clip","src":"assets/clips/eye-rehab-1.mp4","poster":"assets/clips/eye-rehab-1.webp","label":"Targeting snowmen","alt":"Eye Rehab gameplay in VR: a snowy forest, with the aim line following the player's gaze"}]},
+    'xr-piano':{title:'XR Piano / 88 Dimension',hook:'Mixed-reality jazz improvisation',color:'#7d53c8',
       blurb:'A passthrough mixed-reality layer over an acoustic piano that visualizes jazz improvisation in real time as the musician plays.',
       words:'You progress through different dimensions, each unlocked by learning a different kind of jazz knowledge. Improvisation as a world you climb through, in XR.',
       collabs:[{name:'Dr. Alessandro Fadini',url:'https://pvfa.tamu.edu/staff/alessandro-fadini/'}],
       game:'games/play.html',
-      howto:'Play the lit keys in order by tapping them or typing: A to J for white keys, W E T Y U for black keys. Each chord you finish opens a new dimension.'},
-    'lob-game':{title:'LOB Game',hook:'Strategy game for construction education',
+      howto:'Play the lit keys in order by tapping them or typing: A to J for white keys, W E T Y U for black keys. Each chord you finish opens a new dimension.',
+      media:[{"kind":"clip","src":"assets/clips/xr-piano-1.mp4","poster":"assets/clips/xr-piano-1.webp","label":"Notes fire the cannons","alt":"88 Dimension footage from the headset: two hands play a real keyboard inside a spaceship cockpit, and the notes they play fire the ship's cannons"},{"kind":"clip","src":"assets/clips/xr-piano-2.mp4","poster":"assets/clips/xr-piano-2.webp","label":"Wormhole","alt":"88 Dimension footage from the headset: a wormhole opens ahead of the cockpit window above the keyboard"},{"kind":"yt","id":"vroCOqQqm3k","title":"Performance demo of 88 Dimensions, a research prototype","label":"Performance demo"}]},
+    'lob-game':{title:'LOB Game',hook:'Strategy game for construction education',color:'#ee8a1f',
       blurb:'A construction-science strategy game about managing a job site: logistics, sequencing, and resource decisions under realistic constraints.',
       words:'You play the construction manager bridging the job site and the project owner, and the play is the schedule itself: penciling and smoothing Line of Balance curves. Built working directly with the construction industry.',
       collabs:[{name:'Soft Interaction Lab',url:'https://www.softinteraction.com'},
         {name:'Dr. Zofia Rybkowski',url:'https://www.arch.tamu.edu/directory/zofia-k-rybkowski/'},
         {name:'Dr. H. David Jeong',url:'https://www.arch.tamu.edu/directory/h-david-jeong/'}],
       game:'games/smooth.html',
-      howto:'Drag the pipe crew’s handles, or focus one and use the arrow keys, until no schedule lines cross.'},
-    'social-media-literacy':{title:'Social Media Literacy',hook:'Recognizing manipulation in the feed',
+      howto:'Drag the pipe crew’s handles, or focus one and use the arrow keys, until no schedule lines cross.',
+      media:[{"kind":"clip","src":"assets/clips/lob-game-2.mp4","poster":"assets/clips/lob-game-2.webp","label":"Excavation","alt":"LOB Game footage: an excavator digs a trench beside a crane on a job site"},{"kind":"clip","src":"assets/clips/lob-game-1.mp4","poster":"assets/clips/lob-game-1.webp","label":"Pipe laying","alt":"LOB Game footage from above: a crane swings over the pipes laid out beside the trench while an excavator digs ahead"}]},
+    'social-media-literacy':{title:'Social Media Literacy',hook:'Recognizing manipulation in the feed',color:'#e0443a',
       blurb:'A game about misinformation and media literacy: players learn to recognize manipulation techniques by encountering them in play.',
       words:'Teaching teenagers the real outcomes of social media, from phishing to cyberbullying, and how to build healthy habits of use.',
       game:'games/flag.html',
-      howto:'Two posts in the feed are phishing. Flag both before time runs out.'},
-    'math-education':{title:'Math Education Game',hook:'Game-based math learning',
+      howto:'Two posts in the feed are phishing. Flag both before time runs out.',
+      media:[]},
+    'math-education':{title:'Math Education Game',hook:'Game-based math learning',color:'#13998f',
       blurb:'Math practice redesigned as play: puzzle levels that build number sense and problem-solving through experimentation rather than drills.',
       collabs:[{name:'Dr. Fengfeng Ke, University of Maryland',url:'https://regal.umd.edu/'}],
       game:'games/deliver.html',
-      howto:'Fly the drone to the point each order names. Tap a point on the grid, or use the arrow keys and press Space.'},
-    'duorehab':{title:'DuoRehab',hook:'Rehab moves you act out, like Just Dance',
+      howto:'Fly the drone to the point each order names. Tap a point on the grid, or use the arrow keys and press Space.',
+      media:[]},
+    'duorehab':{title:'DuoRehab',hook:'Rehab moves you act out, like Just Dance',color:'#2e9e57',
       blurb:'A single-player rehab game. You act out each move, like Just Dance but in rehab form, and the camera scores how closely you match.',
       game:'games/move.html',
-      howto:'Each card is a move. Press the matching arrow key or button as the card reaches the ring.'}
+      howto:'Each card is a move. Press the matching arrow key or button as the card reaches the ring.',
+      media:[{"kind":"clip","src":"assets/clips/duorehab-1.mp4","poster":"assets/clips/duorehab-1.webp","label":"A session","alt":"A DuoRehab session: a demonstrator, face blurred, holds a stretch while the camera scores how closely the player matches"}]}
   };
 
   var root=document.documentElement;
   var EASE_OUT='cubic-bezier(0.23,1,0.32,1)', EASE_DRAWER='cubic-bezier(0.32,0.72,0,1)';
   var reduceMQ=window.matchMedia('(prefers-reduced-motion: reduce)');
   var sheetMQ=window.matchMedia('(max-width: 639px)');
+  var PLAY_ICON='<svg viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg>';
 
-  /* ---------- tabs ---------- */
+  /* ---------- addresses ----------
+     Every tab and every open project has its own address (#showcase, #showcase/eye-rehab),
+     and moving between them adds to the browser history. So Back returns to the previous tab,
+     closes an open project, and a link to a project opens it. */
+  var PAGES=['home','about','showcase','contact'];
   var navLinks=document.querySelectorAll('.nav a');
+  var currentPage=null;
+
+  function parse(hash){
+    var parts=String(hash||'').replace(/^#\/?/,'').split('/');
+    return {page:PAGES.indexOf(parts[0])>-1?parts[0]:'home', id:PROJECTS[parts[1]]?parts[1]:null};
+  }
+  function hashOf(r){ return '#'+r.page+(r.id?'/'+r.id:''); }
+  function rememberScroll(){
+    try{
+      var st=history.state||{};
+      history.replaceState({app:1,viewer:!!st.viewer,y:window.scrollY},'');
+    }catch(e){}
+  }
+  /* A visitor's own move: adds a history entry. */
+  function go(r,opts){
+    var here=parse(location.hash);
+    if(here.page===r.page && here.id===r.id && currentPage){ render(r,opts||{}); return; }
+    rememberScroll();
+    try{ history.pushState({app:1,viewer:!!r.id,y:0},'',hashOf(r)); }catch(e){ location.hash=hashOf(r); }
+    render(r,opts||{});
+  }
   function show(page,moveFocus){
-    if(!document.getElementById('page-'+page)) page='home';
+    var changed=page!==currentPage;
+    currentPage=page;
     document.querySelectorAll('.page').forEach(function(p){
       p.classList.toggle('active',p.id==='page-'+page);
     });
@@ -644,22 +891,38 @@
       if(a.dataset.page===page) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0,0);
+    if(changed){ window.scrollTo(0,0); if(page==='home') reelAlign(); }
     if(moveFocus){
       var h=document.querySelector('#page-'+page+' .page-title');
       if(h) h.focus({preventScroll:true});
     }
-    try{ if(location.hash!=='#'+page) history.replaceState(null,'','#'+page); }catch(e){}
+    reelSync();
+    return changed;
   }
+  function render(r,opts){
+    var changed=show(r.page,!!opts.focus);
+    if(r.id){
+      var trigger=opts.trigger||document.querySelector('#page-'+r.page+' [data-open="'+r.id+'"]');
+      openCabinet(r.id,trigger,!!opts.instant||changed&&!opts.trigger);
+    }else if(dialog.open){
+      closeCabinet(!!opts.instant||changed);
+    }
+  }
+  function sync(e){
+    var st=e&&e.state;
+    render(parse(location.hash),{});
+    if(st&&typeof st.y==='number'&&!parse(location.hash).id) window.scrollTo(0,st.y);
+  }
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  window.addEventListener('popstate',sync);
+  window.addEventListener('hashchange',function(){ sync(null); });
+
   document.querySelectorAll('a[data-page]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
-      if(dialog.open) closeCabinet(true);
-      show(this.dataset.page,true);
+      go({page:this.dataset.page,id:null},{focus:true});
     });
   });
-  window.addEventListener('hashchange',function(){ show((location.hash||'#home').slice(1),false); });
-  show((location.hash||'#home').slice(1),false);
 
   /* ---------- copy email ---------- */
   var copyBtn=document.getElementById('copy-email');
@@ -677,30 +940,176 @@
     copyBtn._t=setTimeout(function(){ label.textContent='Copy address'; },2400);
   });
 
-  /* ---------- cabinet dialog ---------- */
+  /* ---------- the reel on Home ----------
+     The centred slide plays its clip; the line underneath fills toward the next station and,
+     when it arrives, the reel moves on. Any touch of the reel hands control to the visitor. */
+  var reel=document.getElementById('reel'),
+      track=document.getElementById('reel-track'),
+      reelLine=document.getElementById('reel-line'),
+      reelToggle=document.getElementById('reel-toggle');
+  var rSlides=Array.prototype.slice.call(track.children),
+      rStops=Array.prototype.slice.call(reelLine.querySelectorAll('.stop'));
+  /* A copy of the last slide waits before the first, and a copy of the first after the last,
+     so the row reads as a ring: there is always a neighbour on both sides. */
+  function ringCopy(src){
+    var li=src.cloneNode(true);
+    li.classList.add('clone'); li.setAttribute('aria-hidden','true');
+    li.removeAttribute('role'); li.removeAttribute('aria-roledescription'); li.removeAttribute('aria-label');
+    var b=li.querySelector('.reel-open'), d=document.createElement('div');
+    d.className='reel-open'; d.innerHTML=b.innerHTML; b.replaceWith(d);
+    var v=li.querySelector('video'); if(v) v.remove();
+    return li;
+  }
+  var ringHead=ringCopy(rSlides[rSlides.length-1]), ringTail=ringCopy(rSlides[0]);
+  track.insertBefore(ringHead,track.firstChild); track.appendChild(ringTail);
+  var DWELL=6400;
+  /* playing: clips may move. rotate: the reel moves on by itself. A visitor who picks a slide stops the rotation, not the clip. */
+  var R={i:-1,playing:!reduceMQ.matches,rotate:!reduceMQ.matches,hover:false,focus:false,clock:null,moving:false,moveTimer:0,ticking:false};
+  var rFill=document.createElement('span'); rFill.className='line-fill'; rFill.setAttribute('aria-hidden','true');
+  reelLine.appendChild(rFill);
+  reel.classList.add('js');
+
+  function reelLive(){ return currentPage==='home' && !dialog.open && !document.hidden; }
+  function reelPlayClip(i){
+    rSlides.forEach(function(s,k){
+      var v=s.querySelector('video'); if(!v) return;
+      if(k===i && reelLive() && R.playing){
+        if(!v.src && v.dataset.src){
+          v.addEventListener('loadeddata',function(){ v.classList.add('ready'); },{once:true});
+          v.src=v.dataset.src;
+        }
+        var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      }else{
+        v.pause();
+      }
+    });
+  }
+  function stopCenter(i){ var d=rStops[i].querySelector('.dot'), a=d.getBoundingClientRect(), b=reelLine.getBoundingClientRect(); return a.left+a.width/2-b.left; }
+  function reelClock(){
+    if(R.clock){ R.clock.onfinish=null; R.clock.cancel(); R.clock=null; }
+    if(!R.rotate || R.i<0 || !reelLive() || !track.clientWidth) return;   /* measured only while the reel is on screen */
+    var last=R.i===rSlides.length-1;
+    var x0=stopCenter(R.i), x1=last?x0:stopCenter(R.i+1);
+    rFill.style.left=x0+'px'; rFill.style.width=Math.max(0,x1-x0)+'px';
+    rFill.style.setProperty('--c',rSlides[R.i].style.getPropertyValue('--c'));
+    R.clock=rFill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:DWELL,easing:'linear'});
+    R.clock.onfinish=function(){ R.clock=null; reelGo((R.i+1)%rSlides.length,true,true,last?ringTail:null); };
+    reelHold();
+  }
+  /* the clock runs only while the reel is on screen and nobody is pointing at it or tabbing through it */
+  function reelHold(){
+    if(!R.clock) return;
+    if(reelLive() && !R.hover && !R.focus) R.clock.play(); else R.clock.pause();
+  }
+  function reelSet(i){
+    if(i===R.i) return;
+    R.i=i;
+    rSlides.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    ringHead.classList.toggle('on',i===rSlides.length-1); ringTail.classList.toggle('on',i===0);
+    rStops.forEach(function(b,k){ if(k===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    reelPlayClip(i);
+    reelClock();
+  }
+  function leftOf(el){ return el.offsetLeft-(track.clientWidth-el.offsetWidth)/2; }
+  function reelLeft(i){ return leftOf(rSlides[i]); }
+  /* via: a ring copy to travel through, so last to first reads as one more step forward */
+  function reelGo(i,smooth,byClock,via){
+    if(!byClock) reelRotate(false);
+    R.moving=true; clearTimeout(R.moveTimer);
+    R.moveTimer=setTimeout(reelSettle,1600);
+    track.scrollTo({left:leftOf(via||rSlides[i]),behavior:(smooth&&!reduceMQ.matches)?'smooth':'auto'});
+    reelSet(i);
+  }
+  /* once the row comes to rest on a ring copy, swap it for the real slide; the two look the same */
+  function reelSettle(){
+    clearTimeout(R.moveTimer); R.moving=false;
+    if(R.i>=0 && track.clientWidth && Math.abs(track.scrollLeft-reelLeft(R.i))>2 && reelNearestEl().classList.contains('clone')) track.scrollLeft=reelLeft(R.i);
+  }
+  function reelRotate(on){
+    R.rotate=on;
+    track.setAttribute('aria-live',on?'off':'polite');
+    reelClock();
+  }
+  /* the pause button stops every moving thing in the reel; pressing it again starts the clip and the rotation */
+  function reelPlay(on){
+    R.playing=on;
+    reelToggle.setAttribute('aria-pressed',String(!on));
+    reelToggle.setAttribute('aria-label',on?'Pause the reel':'Play the reel');
+    reelPlayClip(R.i);
+    reelRotate(on);
+  }
+  function reelAlign(){ if(R.i>=0 && track.clientWidth && !R.moving) track.scrollLeft=reelLeft(R.i); }
+  function reelNearestEl(){
+    var mid=track.scrollLeft+track.clientWidth/2, best=null, bd=Infinity;
+    Array.prototype.forEach.call(track.children,function(s){ var d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid); if(d<bd){bd=d;best=s;} });
+    return best;
+  }
+  function reelNearest(){
+    var el=reelNearestEl();
+    return el===ringHead?rSlides.length-1:el===ringTail?0:rSlides.indexOf(el);
+  }
+  /* called whenever the tab, the dialog or the page visibility changes */
+  function reelSync(){
+    if(R.i<0) return;
+    reelPlayClip(R.i);
+    if(R.rotate && !R.clock && reelLive()) reelClock(); else reelHold();
+  }
+  track.addEventListener('scroll',function(){
+    if(R.ticking) return; R.ticking=true;
+    requestAnimationFrame(function(){
+      R.ticking=false;
+      var k=reelNearest();
+      if(!R.moving && k!==R.i){ reelRotate(false); reelSet(k); }   /* the visitor swiped */
+      if(!('onscrollend' in window)){ clearTimeout(R.restTimer); R.restTimer=setTimeout(reelSettle,160); }
+    });
+  },{passive:true});
+  if('onscrollend' in window) track.addEventListener('scrollend',reelSettle);
+  ringHead.addEventListener('click',function(){ reelGo(rSlides.length-1,true,false,ringHead); });
+  ringTail.addEventListener('click',function(){ reelGo(0,true,false,ringTail); });
+  rStops.forEach(function(b,k){ b.addEventListener('click',function(){ reelGo(k,true,false); }); });
+  reelToggle.addEventListener('click',function(){ reelPlay(!R.playing); });
+  /* pointing at the slides holds the rotation; the controls under them do not, so pressing play starts it at once */
+  track.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'){ R.hover=true; reelHold(); } });
+  track.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ R.hover=false; reelHold(); } });
+  reel.addEventListener('focusin',function(e){ R.focus=!!(e.target.matches&&e.target.matches(':focus-visible')); reelHold(); });
+  reel.addEventListener('focusout',function(){ R.focus=false; reelHold(); });
+  document.addEventListener('visibilitychange',reelSync);
+  window.addEventListener('resize',function(){
+    if(R.i<0) return;
+    track.scrollTo({left:reelLeft(R.i),behavior:'auto'});
+    reelClock();
+  });
+  rSlides.forEach(function(s,k){
+    var btn=s.querySelector('.reel-open');
+    /* a slide waiting at the side comes to the centre first; the centred one opens its project */
+    btn.addEventListener('click',function(e){
+      if(k!==R.i && e.detail>0){ reelGo(k,true,false); return; }
+      go({page:'home',id:btn.dataset.open},{trigger:btn});
+    });
+    btn.addEventListener('focus',function(){ if(k!==R.i && btn.matches(':focus-visible')) reelGo(k,true,false); });
+  });
+
+  /* ---------- project viewer ---------- */
   var dialog=document.getElementById('cab'),
       screenEl=document.getElementById('cab-screen'),
+      slidesEl=document.getElementById('cab-slides'),
+      lineRow=document.getElementById('cab-line'),
+      stopsEl=document.getElementById('cab-stops'),
+      labelEl=document.getElementById('cab-label'),
+      prevBtn=document.getElementById('cab-prev'),
+      nextBtn=document.getElementById('cab-next'),
       closeBtn=document.getElementById('cab-close'),
       scrollEl=dialog.querySelector('.cab-scroll');
-  var state={trigger:null,thumb:null,frame:null,anims:[],closing:false};
-
-  function cloneArt(thumb){
-    var img=thumb && thumb.querySelector('img');
-    if(!img) return null;
-    var c=document.createElement('img'); c.src=img.currentSrc||img.src; c.alt=''; c.decoding='async';
-    return c;
-  }
+  var state={id:null,trigger:null,thumb:null,frame:null,anims:[],closing:false,items:[],i:0,armed:false,ticking:false};
 
   /* Keep the last two words together so no paragraph ends on a lone word. */
-  function tieLast(text){ return text.replace(/\s+(\S+)\s*$/,'\u00a0$1'); }
+  function tieLast(text){ return text.replace(/\s+(\S+)\s*$/,' $1'); }
 
   function fill(id){
     var p=PROJECTS[id];
     document.getElementById('cab-title').textContent=p.title;
     document.getElementById('cab-hook').textContent=p.hook;
     document.getElementById('cab-blurb').textContent=tieLast(p.words||p.blurb);
-    var howto=document.getElementById('cab-howto');
-    howto.hidden=!p.howto; howto.textContent=p.howto?tieLast(p.howto):'';
     var chips=document.getElementById('cab-chips'); chips.innerHTML='';
     (p.collabs||[]).forEach(function(c){
       var a=document.createElement('a'); a.className='chip'; a.href=c.url;
@@ -708,8 +1117,151 @@
     });
     chips.hidden=!chips.childNodes.length;
     dialog.classList.toggle('is-game',!!p.game);
+    dialog.style.setProperty('--c',p.color);
     return p;
   }
+
+  /* The slides of one project: its playable demo, then footage from the real game. */
+  function build(id,art){
+    var p=PROJECTS[id];
+    var items=[];
+    if(p.game) items.push({kind:'demo',label:'Play the demo'});
+    (p.media||[]).forEach(function(m){ items.push(m); });
+    state.items=items; state.i=0; state.armed=false;
+    slidesEl.innerHTML=''; stopsEl.innerHTML='';
+    items.forEach(function(it,k){
+      var s=document.createElement('div');
+      s.className='slide is-'+it.kind; s.id='cab-slide-'+k;
+      s.setAttribute('role','tabpanel'); s.setAttribute('aria-labelledby','cab-stop-'+k);
+      if(it.kind==='demo'){
+        if(art){ var img=document.createElement('img'); img.src=art; img.alt=''; img.decoding='async'; s.appendChild(img); }
+      }else if(it.kind==='clip'){
+        var v=document.createElement('video');
+        v.muted=true; v.loop=true; v.playsInline=true; v.preload='none';
+        v.setAttribute('muted',''); v.setAttribute('playsinline','');
+        if(it.poster) v.poster=it.poster;
+        v.setAttribute('aria-label',it.alt||it.label);
+        v.dataset.src=it.src;
+        if(reduceMQ.matches) v.controls=true;
+        s.appendChild(v);
+      }else if(it.kind==='yt'){
+        /* where other sites cannot be embedded (the private preview), the video opens on YouTube instead */
+        var b=document.createElement(window.__noEmbed?'a':'button'); b.className='yt';
+        if(window.__noEmbed){ b.href='https://www.youtube.com/watch?v='+it.id; b.target='_blank'; b.rel='noopener'; }
+        else b.type='button';
+        b.setAttribute('aria-label','Play the video: '+it.title);
+        var th=document.createElement('img'); th.alt=''; th.loading='lazy'; th.referrerPolicy='no-referrer';
+        th.addEventListener('error',function(){ th.remove(); });
+        th.src='https://i.ytimg.com/vi/'+it.id+'/hqdefault.jpg';
+        var pl=document.createElement('span'); pl.className='yt-play'; pl.innerHTML=PLAY_ICON+'<span>Watch the video</span>';
+        b.appendChild(th); b.appendChild(pl);
+        if(!window.__noEmbed) b.addEventListener('click',function(){ playYouTube(s,it); });
+        s.appendChild(b);
+      }
+      slidesEl.appendChild(s);
+      var t=document.createElement('button');
+      t.type='button'; t.className='stop'; t.id='cab-stop-'+k;
+      t.setAttribute('role','tab'); t.setAttribute('aria-controls','cab-slide-'+k); t.setAttribute('aria-label',it.label);
+      t.innerHTML='<span class="dot" aria-hidden="true"></span>';
+      t.addEventListener('click',function(){ slideGo(k,true); });
+      stopsEl.appendChild(t);
+    });
+    stopsEl.style.setProperty('--n',items.length);
+    lineRow.hidden=items.length<2;
+    slidesEl.scrollLeft=0;
+    slideSet(0,true);
+  }
+  function playYouTube(slide,it){
+    var f=document.createElement('iframe');
+    f.title=it.title;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen','');
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/'+it.id+'?autoplay=1&rel=0';
+    f.className='ready';
+    slide.appendChild(f);
+    slide.querySelector('.yt').hidden=true;
+  }
+  function loadGame(){
+    var p=PROJECTS[state.id], slide=slidesEl.querySelector('.is-demo');
+    if(!p || !p.game || !slide || state.frame) return;
+    var f=document.createElement('iframe');
+    f.title=p.title+' playable demo';
+    f.src=p.game+'?embed';
+    f.addEventListener('load',function(){ f.classList.add('ready'); });
+    slide.appendChild(f);
+    state.frame=f;
+  }
+  function dropGame(){ if(state.frame){ state.frame.remove(); state.frame=null; } }
+
+  /* Arriving on a slide starts it; leaving it stops it. */
+  function slideSet(i,quiet){
+    var items=state.items; if(!items.length) return;
+    state.i=i;
+    var it=items[i], p=PROJECTS[state.id];
+    Array.prototype.forEach.call(slidesEl.children,function(s,k){
+      var on=k===i, kind=items[k].kind;
+      if(kind==='clip'){
+        var v=s.querySelector('video');
+        if(on){
+          if(!v.src){ v.src=v.dataset.src; }
+          if(!reduceMQ.matches){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+        }else{ v.pause(); try{ v.currentTime=0; }catch(e){} }
+      }else if(kind==='yt' && !on){
+        var fr=s.querySelector('iframe'); if(fr) fr.remove();
+        s.querySelector('.yt').hidden=false;
+      }else if(kind==='demo'){
+        if(on){ if(state.armed) loadGame(); } else dropGame();
+      }
+    });
+    Array.prototype.forEach.call(stopsEl.children,function(t,k){
+      var on=k===i;
+      t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1;
+      if(on) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current');
+    });
+    prevBtn.disabled=i===0; nextBtn.disabled=i===items.length-1;
+    labelEl.textContent=it.label;
+    var howto=document.getElementById('cab-howto');
+    var showHow=it.kind==='demo' && p && p.howto;
+    howto.hidden=!showHow; howto.textContent=showHow?tieLast(p.howto):'';
+  }
+  function slideGo(i,smooth){
+    i=Math.max(0,Math.min(state.items.length-1,i));
+    slidesEl.scrollTo({left:i*slidesEl.clientWidth,behavior:(smooth&&!reduceMQ.matches)?'smooth':'auto'});
+    slideSet(i);
+  }
+  slidesEl.addEventListener('scroll',function(){
+    if(state.ticking) return; state.ticking=true;
+    requestAnimationFrame(function(){
+      state.ticking=false;
+      var w=slidesEl.clientWidth; if(!w) return;
+      var k=Math.round(slidesEl.scrollLeft/w);
+      if(k!==state.i && k>=0 && k<state.items.length) slideSet(k);
+    });
+  },{passive:true});
+  prevBtn.addEventListener('click',function(){ slideGo(state.i-1,true); });
+  nextBtn.addEventListener('click',function(){ slideGo(state.i+1,true); });
+  stopsEl.addEventListener('keydown',function(e){
+    var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(e.key==='Home'){ d=-state.i; } else if(e.key==='End'){ d=state.items.length-1-state.i; }
+    if(!d) return;
+    e.preventDefault();
+    slideGo(state.i+d,true);
+    var t=stopsEl.children[state.i]; if(t) t.focus({preventScroll:true});
+  });
+  /* On a phone the demo owns touches inside its frame, so a sideways swipe on the rest of the sheet also turns the slide. */
+  var swipe=null;
+  scrollEl.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='touch' || slidesEl.contains(e.target)) { swipe=null; return; }
+    swipe={x:e.clientX,y:e.clientY};
+  },{passive:true});
+  scrollEl.addEventListener('pointerup',function(e){
+    if(!swipe) return;
+    var dx=e.clientX-swipe.x, dy=e.clientY-swipe.y; swipe=null;
+    if(Math.abs(dx)>56 && Math.abs(dx)>Math.abs(dy)*1.6) slideGo(state.i+(dx<0?1:-1),true);
+  },{passive:true});
+  scrollEl.addEventListener('pointercancel',function(){ swipe=null; },{passive:true});
+  window.addEventListener('resize',function(){ if(dialog.open) slidesEl.scrollLeft=state.i*slidesEl.clientWidth; });
 
   /* Keep the page from shifting when its scrollbar goes away under the dialog. */
   function lockScroll(){
@@ -721,34 +1273,30 @@
 
   function stopAnims(){ state.anims.forEach(function(a){ try{a.cancel();}catch(e){} }); state.anims=[]; }
   function resetStyles(){ dialog.style.transformOrigin=''; }
-
-  function loadGame(p){
-    if(!p.game || state.frame) return;
-    var f=document.createElement('iframe');
-    f.title=p.title+' playable demo';
-    f.src=p.game+'?embed';
-    f.addEventListener('load',function(){ f.classList.add('ready'); });
-    screenEl.appendChild(f);
-    state.frame=f;
+  function thumbOf(trigger){
+    if(!trigger) return null;
+    var host=trigger.closest('.cabinet')||trigger.closest('.reel-slide')||trigger;
+    var t=host.querySelector('.thumb');
+    return t && t.getClientRects().length ? t : null;
   }
+  function arm(){ state.anims=[]; resetStyles(); state.armed=true; if(state.items[state.i] && state.items[state.i].kind==='demo') loadGame(); }
 
-  function openCabinet(id,trigger){
+  function openCabinet(id,trigger,instant){
     var p=PROJECTS[id]; if(!p) return;
-    if(dialog.open) return;
-    state.trigger=trigger;
-    state.thumb=trigger.closest('.cabinet') ? trigger.closest('.cabinet').querySelector('.thumb') : trigger.querySelector('.thumb');
-    state.closing=false;
+    if(dialog.open && state.id===id && !state.closing) return;
+    var wasOpen=dialog.open;
+    stopAnims(); dropGame();
+    state.id=id; state.trigger=trigger||null; state.thumb=thumbOf(trigger); state.closing=false;
     fill(id);
-    var old=screenEl.querySelector(':scope > img'); if(old) old.remove();
-    var art=cloneArt(state.thumb); if(art) screenEl.insertBefore(art,screenEl.firstChild);
+    var img=state.thumb && state.thumb.querySelector('img');
+    build(id,img?(img.currentSrc||img.src):null);
     scrollEl.scrollTop=0;
-    lockScroll();
-    dialog.showModal();
+    if(!wasOpen){ lockScroll(); dialog.showModal(); }
     closeBtn.focus({preventScroll:true});
+    reelSync();
 
-    stopAnims();
-    var done;
-    if(reduceMQ.matches){
+    if(wasOpen || instant){ arm(); return; }
+    if(reduceMQ.matches || !state.thumb){
       state.anims=[
         dialog.animate({opacity:[0,1]},{duration:160,easing:EASE_OUT}),
         dialog.animate({opacity:[0,1]},{duration:160,easing:EASE_OUT,pseudoElement:'::backdrop'})
@@ -775,8 +1323,7 @@
         dialog.animate({opacity:[0,1]},{duration:300,easing:EASE_OUT,pseudoElement:'::backdrop'})
       ];
     }
-    done=state.anims[0];
-    done.onfinish=function(){ state.anims=[]; resetStyles(); loadGame(p); };
+    state.anims[0].onfinish=arm;
   }
 
   function finishClose(){
@@ -788,7 +1335,7 @@
   function closeCabinet(instant){
     if(!dialog.open || state.closing) return;
     state.closing=true;
-    if(state.frame){ state.frame.remove(); state.frame=null; }
+    dropGame();
     var running=state.anims.length && state.anims[0].playState==='running';
     if(instant){ finishClose(); return; }
     if(running){
@@ -797,7 +1344,8 @@
       return;
     }
     stopAnims();
-    if(reduceMQ.matches){
+    var thumb=state.thumb && state.thumb.getClientRects().length ? state.thumb : null;
+    if(reduceMQ.matches || !thumb){
       state.anims=[
         dialog.animate({opacity:[1,0]},{duration:120,easing:EASE_OUT,fill:'forwards'}),
         dialog.animate({opacity:[1,0]},{duration:120,easing:EASE_OUT,fill:'forwards',pseudoElement:'::backdrop'})
@@ -809,7 +1357,7 @@
       ];
     }else{
       var from=dialog.getBoundingClientRect();
-      var to=state.thumb.getBoundingClientRect();
+      var to=thumb.getBoundingClientRect();
       var screenH=screenEl.getBoundingClientRect().height;
       var s=to.width/from.width;
       var cut=Math.max(0,from.height-screenH);
@@ -826,31 +1374,66 @@
     state.anims[0].onfinish=finishClose;
   }
 
+  /* Closing from inside the viewer steps back in history when the viewer was opened here,
+     so the address and the Back button stay in step with what is on screen. */
+  function requestClose(){
+    if(!dialog.open || state.closing) return;
+    var st=history.state;
+    if(st && st.app && st.viewer && history.length>1){ history.back(); return; }
+    try{ history.replaceState({app:1,viewer:false,y:window.scrollY},'','#'+currentPage); }catch(e){}
+    closeCabinet(false);
+  }
+
   dialog.addEventListener('close',function(){
-    if(state.frame){ state.frame.remove(); state.frame=null; }
+    dropGame();
+    slidesEl.innerHTML=''; state.items=[]; state.id=null;
     stopAnims(); resetStyles();
     unlockScroll();
     state.closing=false;
-    if(state.trigger) state.trigger.focus({preventScroll:true});
+    if(state.trigger && state.trigger.isConnected && state.trigger.getClientRects().length) state.trigger.focus({preventScroll:true});
+    reelSync();
   });
-  dialog.addEventListener('cancel',function(e){ e.preventDefault(); closeCabinet(false); });
-  closeBtn.addEventListener('click',function(){ closeCabinet(false); });
+  dialog.addEventListener('cancel',function(e){ e.preventDefault(); requestClose(); });
+  closeBtn.addEventListener('click',requestClose);
   dialog.addEventListener('click',function(e){
     if(e.target!==dialog) return;
     var r=dialog.getBoundingClientRect();
     var inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-    if(!inside) closeCabinet(false);
+    if(!inside) requestClose();
   });
   window.addEventListener('message',function(e){
     if(!state.frame || e.source!==state.frame.contentWindow) return;
-    if(e.data && e.data.source==='tamu-microgame' && e.data.type==='escape') closeCabinet(false);
+    if(e.data && e.data.source==='tamu-microgame' && e.data.type==='escape') requestClose();
   });
 
-  document.querySelectorAll('[data-open]').forEach(function(btn){
-    btn.addEventListener('click',function(){ openCabinet(btn.dataset.open,btn); });
+  document.querySelectorAll('.cabinet [data-open]').forEach(function(btn){
+    btn.addEventListener('click',function(){ go({page:currentPage,id:btn.dataset.open},{trigger:btn}); });
   });
+
+  /* On a card with footage, pointing at it plays the clip in place of the still. Mouse only, and not under reduced motion. */
+  var hoverMQ=window.matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('.cabinet').forEach(function(card){
+    var v=card.querySelector('video'); if(!v) return;
+    card.addEventListener('pointerenter',function(){
+      if(!hoverMQ.matches || reduceMQ.matches) return;
+      if(!v.src){ v.addEventListener('loadeddata',function(){ if(card.matches(':hover')) v.classList.add('ready'); },{once:true}); v.src=v.dataset.src; }
+      else if(v.readyState>=2) v.classList.add('ready');
+      var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    });
+    card.addEventListener('pointerleave',function(){
+      v.classList.remove('ready'); v.pause();
+      try{ v.currentTime=0; }catch(e){}
+    });
+  });
+
+  /* ---------- start ---------- */
+  var start=parse(location.hash);
+  try{ if(!history.state || !history.state.app) history.replaceState({app:1,viewer:false,y:0},'',location.hash?hashOf(start):location.pathname+location.search); }catch(e){}
+  render(start,{instant:true});
+  reelSet(0);
+  reelAlign();
+  reelPlay(R.playing);
 })();
 </script>
-
 </body>
 </html>
