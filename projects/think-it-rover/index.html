@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Think It Rover — Unreal Engine Mars rover BCI game for Alzheimer&#x27;s cognitive training | Texas A&amp;M Game Lab</title>
+<meta name="description" content="An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall. Play the interactive demo from the Texas A&amp;M Game Lab (tamu.games), directed by Dr. Bryan Kim.">
+<meta name="keywords" content="TAMU game design, Texas A&amp;M game design, Texas A&amp;M Game Lab, Bryan Kim Texas A&amp;M, serious games, therapeutic games, digital therapeutics, educational games, game design and development, XR game research, accessibility gaming, AI in gaming, Think It Rover, PVFA Visualization">
+<link rel="canonical" href="https://tamu.games/projects/think-it-rover/">
+<meta name="theme-color" content="#500000">
+<meta property="og:site_name" content="Texas A&amp;M Game Lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Think It Rover — Unreal Engine Mars rover BCI game for Alzheimer&#x27;s cognitive training | Texas A&amp;M Game Lab">
+<meta property="og:description" content="An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall. Play the interactive demo from the Texas A&amp;M Game Lab (tamu.games), directed by Dr. Bryan Kim.">
+<meta property="og:url" content="https://tamu.games/projects/think-it-rover/">
+<meta property="og:image" content="https://tamu.games/assets/projects/think-it-rover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Think It Rover — Unreal Engine Mars rover BCI game for Alzheimer&#x27;s cognitive training | Texas A&amp;M Game Lab">
+<meta name="twitter:description" content="An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall. Play the interactive demo from the Texas A&amp;M Game Lab (tamu.games), directed by Dr. Bryan Kim.">
+<meta name="twitter:image" content="https://tamu.games/assets/projects/think-it-rover.webp">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preload" href="../../assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["ResearchOrganization", "EducationalOrganization"], "@id": "https://tamu.games/#organization", "name": "Texas A&M Game Lab", "alternateName": ["TAMU Game Lab", "Texas A&M University Game Lab", "TAMU Game Design Lab"], "url": "https://tamu.games/", "logo": "https://tamu.games/assets/logo.png", "image": "https://tamu.games/assets/og-card.jpg", "email": "mailto:bryankim@tamu.edu", "description": "Texas A&M Game Lab — TAMU Game Design, serious games, therapeutic games, educational games, XR, accessible BCI gaming, and AI in games.", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Texas A&M University — College of Performance, Visualization & Fine Arts", "url": "https://pvfa.tamu.edu/"}, "address": {"@type": "PostalAddress", "addressLocality": "College Station", "addressRegion": "TX", "addressCountry": "US"}, "director": {"@id": "https://bryankim.org/#person"}, "knowsAbout": ["Game Design", "Game Design and Development", "Serious Games", "Therapeutic Games", "Digital Therapeutics", "Educational Games", "XR Game Research", "Extended Reality", "Accessible Gaming", "Brain-Computer Interface Games", "Alzheimer's Cognitive Training Games", "AI in Gaming"]}, {"@type": "Person", "@id": "https://bryankim.org/#person", "name": "Bryan Kim", "honorificPrefix": "Dr.", "jobTitle": "Assistant Professor of Game Design", "description": "Tenure-track Assistant Professor of Game Design at Texas A&M University (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity, and Core Faculty in the VCIM Ph.D. program. Ph.D. in Critical Game Design from Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States).", "url": "https://bryankim.org/", "email": "mailto:bryankim@tamu.edu", "image": "https://bryankim.org/bryankim.png", "worksFor": {"@type": "CollegeOrUniversity", "name": "Texas A&M University", "url": "https://www.tamu.edu/"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Rensselaer Polytechnic Institute"}, {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University"}, {"@type": "CollegeOrUniversity", "name": "Purdue University"}], "sameAs": ["https://bryankim.org/", "https://pvfa.tamu.edu/staff/bryan-kim/", "https://scholar.google.com/citations?user=o9k2tG0AAAAJ&hl=en", "https://www.linkedin.com/in/bryankimg/", "https://github.com/tamu-game-lab"]}, {"@type": "WebSite", "@id": "https://tamu.games/#website", "url": "https://tamu.games/", "name": "Texas A&M Game Lab", "publisher": {"@id": "https://tamu.games/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "CreativeWork"], "name": "Think It Rover", "description": "An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.", "url": "https://tamu.games/projects/think-it-rover/", "image": "https://tamu.games/assets/projects/think-it-rover.webp", "genre": ["Unreal Engine", "Alzheimer's", "EEG BCI", "Accessibility"], "author": {"@id": "https://tamu.games/#organization"}, "creator": {"@id": "https://bryankim.org/#person"}, "playMode": "SinglePlayer", "applicationCategory": "Game"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Texas A&M Game Lab", "item": "https://tamu.games/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tamu.games/projects/"}, {"@type": "ListItem", "position": 3, "name": "Think It Rover", "item": "https://tamu.games/projects/think-it-rover/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="uni-bar">
+  <div class="wrap uni-inner">
+    <a href="https://www.tamu.edu/">Texas A&amp;M University</a>
+    <a href="https://pvfa.tamu.edu/" title="College of Performance, Visualization &amp; Fine Arts">PVFA · College of Performance, Visualization &amp; Fine Arts</a>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="lockup" href="../../" aria-label="Texas A&amp;M Game Lab home">
+      <img src="../../assets/logo.png" alt="Texas A&amp;M Game Lab logo" width="40" height="40">
+      <span class="lockup-text">
+        <span class="lockup-title">Texas A&amp;M Game Lab</span>
+        <span class="lockup-sub">TAMU Game Design &amp; XR Research</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../">Home</a>
+      <a href="../../projects/" aria-current="page">Projects</a>
+      <a href="../../about/">About</a>
+      <a class="nav-cta" href="../../connect/">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap proj-hero" style="--c:#d97706">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../projects/">Projects</a><span>/</span><span>Think It Rover</span></nav>
+  <header style="margin-top:20px">
+    <span class="kicker" style="color:#d97706">Texas A&amp;M Game Lab</span>
+    <h1 class="page-title">Think It Rover</h1>
+    <p class="tag">Unreal Engine Mars rover BCI game for Alzheimer&#x27;s cognitive training</p>
+  </header>
+
+  <div class="proj-stage">
+    <div class="proj-screen" id="proj-stage-screen">
+      <iframe src="../../games/rover.html?embed" title="Think It Rover playable demo" loading="eager"></iframe>
+    </div>
+    <div class="proj-tabs" data-proj-tabs role="tablist" aria-label="Demo and clips">
+      <button type="button" class="proj-tab" role="tab" aria-selected="true" data-kind="demo" data-src="../../games/rover.html" data-title="Think It Rover playable demo">Playable Demo</button>
+      <button type="button" class="copy-btn" id="proj-fs" style="margin-left:auto;min-height:34px;padding:4px 12px;font-size:.8rem">Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="proj-copy">
+    <p>An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.</p>
+    <p class="proj-how"><strong>Controls:</strong> Hold Space or the rover button to keep signal above the amber mark, grab the piece, then confirm the Recovery Log landmark.</p>
+    <div class="chips center" style="margin-top:18px"><span class="chip">Unreal Engine</span><span class="chip">Alzheimer&#x27;s</span><span class="chip">EEG BCI</span><span class="chip">Accessibility</span></div>
+    <div class="cta-row">
+      <a class="btn" href="../../connect/">Ask About This Project</a>
+      <a class="btn btn-ghost" href="../../projects/">All 8 Projects</a>
+    </div>
+  </div>
+</article>
+
+<section class="section-pad section-alt" aria-labelledby="more-proj">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-h" id="more-proj">More Prototypes</h2>
+    </div>
+    <ul class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin-inline:auto"><li class="cabinet" data-cats="health,xr,accessibility" style="--c:#f2b21c">
+  <div class="thumb"><img src="../../assets/projects/creative-care.webp" alt="Creative Care XR reminiscence therapy scene" width="1280" height="720" loading="lazy"><video data-src="../../assets/clips/creative-care-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="meta">
+    <h2 class="card-title"><button class="open" type="button" data-open="creative-care" aria-haspopup="dialog">Creative Care</button></h2>
+    <p>XR reminiscence therapy for older adults</p>
+    <div class="card-foot">
+      <div class="chips"><a class="chip" href="https://www.softinteraction.com">With Soft Interaction Lab</a></div>
+      <div class="card-actions">
+        <span class="cue">Play Demo</span>
+        <a class="page-link" href="../../projects/creative-care/">Details &#8594;</a>
+      </div>
+    </div>
+  </div>
+</li><li class="cabinet" data-cats="health,xr,accessibility" style="--c:#2e6fd8">
+  <div class="thumb"><img src="../../assets/projects/eye-rehab.webp" alt="Eye Rehab VR screenshot in a snowy forest" width="1280" height="720" loading="lazy"><video data-src="../../assets/clips/eye-rehab-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="meta">
+    <h2 class="card-title"><button class="open" type="button" data-open="eye-rehab" aria-haspopup="dialog">Eye Rehab</button></h2>
+    <p>Eye-tracking VR vision rehabilitation</p>
+    <div class="card-foot">
+      <div class="chips"><span class="chip">Digital Therapeutics</span></div>
+      <div class="card-actions">
+        <span class="cue">Play Demo</span>
+        <a class="page-link" href="../../projects/eye-rehab/">Details &#8594;</a>
+      </div>
+    </div>
+  </div>
+</li><li class="cabinet" data-cats="xr,learning" style="--c:#7d53c8">
+  <div class="thumb"><img src="../../assets/projects/xr-piano.webp" alt="XR Piano / 88 Dimension mixed-reality cockpit over a keyboard" width="1280" height="720" loading="lazy"><video data-src="../../assets/clips/xr-piano-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="meta">
+    <h2 class="card-title"><button class="open" type="button" data-open="xr-piano" aria-haspopup="dialog">XR Piano / 88 Dimension</button></h2>
+    <p>Mixed-reality jazz improvisation</p>
+    <div class="card-foot">
+      <div class="chips"><a class="chip" href="https://pvfa.tamu.edu/staff/alessandro-fadini/">With Dr. Alessandro Fadini</a></div>
+      <div class="card-actions">
+        <span class="cue">Play Demo</span>
+        <a class="page-link" href="../../projects/xr-piano/">Details &#8594;</a>
+      </div>
+    </div>
+  </div>
+</li></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../">Home</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../projects/think-it-rover/">Think It Rover</a>
+      <a href="../../about/">About &amp; Courses</a>
+      <a href="../../connect/">Connect</a>
+      <a href="https://bryankim.org/">Dr. Bryan Kim</a>
+    </nav>
+    <p class="foot-unit"><a href="https://pvfa.tamu.edu/">College of Performance, Visualization &amp; Fine Arts</a><span class="dot" aria-hidden="true">·</span><a href="https://www.tamu.edu/">Texas A&amp;M University</a></p>
+    <p class="legal">
+      <span>&#169; 2026 Texas A&amp;M Game Lab · Directed by Dr. Bryan Kim</span>
+      <a href="https://www.tamu.edu/statements/index.html">Site Policies</a>
+      <a href="https://itaccessibility.tamu.edu/">Accessibility</a>
+      <a href="../../llms.txt">AI Index</a>
+    </p>
+  </div>
+</footer>
+
+<dialog class="cab" id="cab" aria-labelledby="cab-title">
+  <div class="cab-scroll">
+    <div class="screen-shell">
+      <div class="cab-top-btns">
+        <button class="cab-icon-btn" id="cab-fs" type="button" aria-label="Fullscreen demo" title="Fullscreen">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+        </button>
+        <button class="cab-icon-btn" id="cab-close" type="button" aria-label="Close project" title="Close">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <div class="screen" id="cab-screen"><div class="slides" id="cab-slides"></div></div>
+    </div>
+    <div class="cab-line" id="cab-line" hidden>
+      <button class="step" id="cab-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button>
+      <div class="line" id="cab-stops" role="tablist" aria-label="Demo and footage"></div>
+      <button class="step" id="cab-next" type="button" aria-label="Next slide"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button>
+      <span class="slide-label" id="cab-label" aria-live="polite"></span>
+    </div>
+    <div class="cab-body">
+      <div class="cab-head-row">
+        <h2 id="cab-title"></h2>
+        <a class="link-quiet" id="cab-page-link" href="#">Full project page &#8599;</a>
+      </div>
+      <p class="cab-hook" id="cab-hook"></p>
+      <p class="blurb" id="cab-blurb"></p>
+      <p class="howto" id="cab-howto" hidden></p>
+      <div class="cab-foot">
+        <div class="chips" id="cab-chips"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>window.__TAMU_BASE__="../../";window.__TAMU_HOME__=false;window.__TAMU_PROJECTS__={"think-it-rover": {"id": "think-it-rover", "badge": "Unreal Engine · BCI", "title": "Think It Rover", "hook": "Unreal Engine Mars rover BCI game for Alzheimer's cognitive training", "color": "#d97706", "categories": ["health", "xr", "accessibility"], "tags": ["Unreal Engine", "Alzheimer's", "EEG BCI", "Accessibility"], "blurb": "An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.", "words": "Built in Unreal Engine for Alzheimer's and accessible cognitive gaming: pilot rover TIR-01 with body lean, eyebrow cues, and EEG mental commands, then confirm Recovery Log landmarks from memory.", "collabs": [], "image": "assets/projects/think-it-rover.webp", "alt": "Think It Rover Unreal Engine Mars exploration view with glowing amber flags, rover tracks, and a recovery beacon", "clip": "", "game": "games/rover.html", "howto": "Hold Space or the rover button to keep signal above the amber mark, grab the piece, then confirm the Recovery Log landmark.", "media": []}, "creative-care": {"id": "creative-care", "title": "Creative Care", "hook": "XR reminiscence therapy for older adults", "color": "#f2b21c", "categories": ["health", "xr", "accessibility"], "tags": ["XR / VR", "Creative Aging", "Therapeutic Game"], "blurb": "Familiar scenes, music, and personal photographs rebuilt as gentle XR spaces supporting reminiscence therapy for older adults.", "words": "In XR you keep sight of your surroundings, then step inside a personal photograph and share memories from within it.", "collabs": [{"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"}], "image": "assets/projects/creative-care.webp", "alt": "Creative Care XR reminiscence therapy scene", "clip": "assets/clips/creative-care-1.mp4", "game": "games/step.html", "howto": "Tap the photo to step inside. Drag or use arrow keys to look around, then tap the three moments.", "media": [{"kind": "clip", "src": "assets/clips/creative-care-1.mp4", "poster": "assets/clips/creative-care-1.webp", "label": "Place it in the projector", "alt": "Creative Care headset footage: photo stands in the projector"}, {"kind": "clip", "src": "assets/clips/creative-care-2.mp4", "poster": "assets/clips/creative-care-2.webp", "label": "Step into the scene", "alt": "Creative Care headset footage: looking across open fields with a hot air balloon"}]}, "eye-rehab": {"id": "eye-rehab", "title": "Eye Rehab", "hook": "Eye-tracking VR vision rehabilitation", "color": "#2e6fd8", "categories": ["health", "xr", "accessibility"], "tags": ["Digital Therapeutics", "Eye-Tracking VR", "Vision Rehab"], "blurb": "Clinical vision-training exercises redesigned as playable eye-tracking VR levels with session-level gaze measurement.", "words": "Eye-tracking VR on the Pico 4, training saccades and smooth pursuit for patients with sixth-nerve palsy.", "collabs": [], "image": "assets/projects/eye-rehab.webp", "alt": "Eye Rehab VR screenshot in a snowy forest", "clip": "assets/clips/eye-rehab-2.mp4", "game": "games/follow.html", "howto": "Your pointer stands in for your eyes. Track the moving light with a mouse, finger, or arrow keys.", "media": [{"kind": "clip", "src": "assets/clips/eye-rehab-2.mp4", "poster": "assets/clips/eye-rehab-2.webp", "label": "Gazing and fishing", "alt": "Eye Rehab VR gameplay: gaze-controlled fishing"}, {"kind": "clip", "src": "assets/clips/eye-rehab-1.mp4", "poster": "assets/clips/eye-rehab-1.webp", "label": "Targeting snowmen", "alt": "Eye Rehab VR gameplay: gaze aiming in snowy forest"}]}, "xr-piano": {"id": "xr-piano", "title": "XR Piano / 88 Dimension", "hook": "Mixed-reality jazz improvisation", "color": "#7d53c8", "categories": ["xr", "learning"], "tags": ["Mixed Reality", "Music & XR", "Game Design"], "blurb": "A passthrough mixed-reality layer over an acoustic piano that transforms live jazz improvisation into playable visual worlds.", "words": "Progress through dimensions unlocked by jazz harmony—improvisation as a world you climb through in XR.", "collabs": [{"name": "Dr. Alessandro Fadini", "url": "https://pvfa.tamu.edu/staff/alessandro-fadini/"}], "image": "assets/projects/xr-piano.webp", "alt": "XR Piano / 88 Dimension mixed-reality cockpit over a keyboard", "clip": "assets/clips/xr-piano-1.mp4", "game": "games/play.html", "howto": "Play the lit keys in order by tapping or typing A–J (white) and W E T Y U (black).", "media": [{"kind": "clip", "src": "assets/clips/xr-piano-1.mp4", "poster": "assets/clips/xr-piano-1.webp", "label": "Notes fire cannons", "alt": "88 Dimension footage: hands play keyboard inside cockpit"}, {"kind": "clip", "src": "assets/clips/xr-piano-2.mp4", "poster": "assets/clips/xr-piano-2.webp", "label": "Wormhole", "alt": "88 Dimension footage: wormhole opens above keyboard"}, {"kind": "yt", "id": "vroCOqQqm3k", "title": "Performance demo of 88 Dimensions", "label": "Performance demo"}]}, "lob-game": {"id": "lob-game", "title": "LOB Game", "hook": "Strategy game for construction education", "color": "#ee8a1f", "categories": ["learning"], "tags": ["Serious Game", "Construction Science", "Simulation"], "blurb": "A construction-science strategy game about job-site logistics, crew sequencing, and Line-of-Balance scheduling.", "words": "Play as the construction manager smoothing Line-of-Balance schedules built directly with industry partners.", "collabs": [{"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"}, {"name": "Dr. Zofia Rybkowski", "url": "https://www.arch.tamu.edu/directory/zofia-k-rybkowski/"}, {"name": "Dr. H. David Jeong", "url": "https://www.arch.tamu.edu/directory/h-david-jeong/"}], "image": "assets/projects/lob-game.webp", "alt": "LOB Game construction job site with cranes and excavators", "clip": "assets/clips/lob-game-2.mp4", "game": "games/smooth.html", "howto": "Drag the pipe crew's handles or use arrow keys until no schedule lines cross.", "media": [{"kind": "clip", "src": "assets/clips/lob-game-2.mp4", "poster": "assets/clips/lob-game-2.webp", "label": "Excavation", "alt": "LOB Game excavator digging trench"}, {"kind": "clip", "src": "assets/clips/lob-game-1.mp4", "poster": "assets/clips/lob-game-1.webp", "label": "Pipe laying", "alt": "LOB Game overhead crane laying pipe"}]}, "social-media-literacy": {"id": "social-media-literacy", "title": "Social Media Literacy", "hook": "AI-assisted game for recognizing feed manipulation", "color": "#e0443a", "categories": ["learning", "ai"], "tags": ["AI in Gaming", "Educational Game", "Serious Game"], "blurb": "A serious game helping teenagers spot phishing, misinformation, and manipulation in social feeds with LLM-assisted debriefing.", "words": "Players encounter real manipulation tactics in play and reflect through interactive debrief dialogue.", "collabs": [{"name": "Dr. Lu Tang", "url": "https://lutang.org/"}], "image": "assets/projects/social-media-literacy.webp", "alt": "Social Media Literacy game investigation desk", "clip": "", "game": "games/flag.html", "howto": "Two posts in the feed are phishing. Flag both before time runs out.", "media": []}, "math-education": {"id": "math-education", "title": "Math Education Game", "hook": "Game-based math learning & AI assessment", "color": "#13998f", "categories": ["learning", "ai"], "tags": ["Educational Game", "AI Assessment", "Serious Game"], "blurb": "Spatial puzzle levels that build algebraic reasoning through experimentation, paired with AI-driven game-based learning assessment.", "words": "Built with REGAL Lab at the University of Maryland to unite algebraic reasoning with playful spatial routes.", "collabs": [{"name": "Dr. Fengfeng Ke, UMD", "url": "https://regal.umd.edu/"}], "image": "assets/projects/math-education.webp", "alt": "Math Education Game city route map", "clip": "", "game": "games/deliver.html", "howto": "Fly the drone to the point each order names. Tap the grid or use arrow keys + Space.", "media": []}, "duorehab": {"id": "duorehab", "title": "DuoRehab", "hook": "Camera-scored rehab moves you act out", "color": "#2e9e57", "categories": ["health", "accessibility"], "tags": ["Therapeutic Game", "Pose Tracking", "Accessibility"], "blurb": "A physical rehabilitation rhythm game where real-time camera tracking scores how closely you match each therapeutic movement.", "words": "You act out each guided stretch like a rhythm game while the camera scores form and consistency.", "collabs": [], "image": "assets/projects/duorehab.webp", "alt": "DuoRehab session score screen", "clip": "assets/clips/duorehab-1.mp4", "game": "games/move.html", "howto": "Press the matching arrow key or button as each move card reaches the ring.", "media": [{"kind": "clip", "src": "assets/clips/duorehab-1.mp4", "poster": "assets/clips/duorehab-1.webp", "label": "A session", "alt": "DuoRehab pose-tracked stretch session"}]}};</script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

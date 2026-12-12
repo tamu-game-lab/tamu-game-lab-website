@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive! A microgame from Think It Rover</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<style>
+@font-face{font-family:"Oswald";src:url("../assets/fonts/oswald.woff2") format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("../assets/fonts/open-sans.woff2") format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --paper:#16110d;--amber:#ffa826;--amber-dim:#8a5a12;--cream:#f3efe6;--ink:#1b1917;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--cream);
+  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+}
+#stage{position:fixed;inset:0;overflow:hidden}
+#cam{
+  position:absolute;inset:-8%;background:#1a120c url("../assets/projects/think-it-rover.webp") center 54%/cover no-repeat;
+  transform:scale(1) translate3d(0,0,0);transition:filter .35s var(--ease-out);will-change:transform;
+}
+#cam::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,rgba(22,17,13,.08) 0%,rgba(12,9,7,.68) 100%),
+             repeating-linear-gradient(to bottom,rgba(255,168,38,.03) 0 1px,transparent 1px 4px);
+}
+.hud{
+  position:fixed;left:0;right:0;top:0;z-index:5;height:48px;
+  display:flex;align-items:center;gap:10px;padding:0 16px;
+  pointer-events:none;transition:opacity .2s var(--ease-out);
+  text-shadow:0 1px 3px rgba(0,0,0,.8);
+}
+body.embed .hud{padding-right:64px}
+body.attract .hud{opacity:0}
+.cmd{font-family:"Oswald",sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.clock{width:22px;height:22px;flex:none}
+.clock .bg{fill:none;stroke:rgba(243,239,230,.24);stroke-width:4}
+.clock .arc{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px}
+.count{margin-left:auto;font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
+
+/* NAVCAM telemetry frame */
+.telemetry{
+  position:fixed;inset:0;z-index:4;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:50px 18px 14px;
+}
+.tel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 3px #000}
+.tel-left{display:flex;flex-direction:column;gap:2px}
+.rec{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.9}
+.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#e0443a;box-shadow:0 0 8px #e0443a}
+.tel-right{display:flex;align-items:center;gap:10px;text-align:right}
+.eeg-mini{display:flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid rgba(255,168,38,.45);border-radius:3px;background:rgba(6,5,4,.58);color:var(--amber);font-size:11px}
+.eeg-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:.45;transition:opacity .12s,transform .12s}
+.eeg-dot.lit{opacity:1;transform:scale(1.25);box-shadow:0 0 8px var(--amber)}
+
+/* Active center cue + rover control */
+.play-ui{
+  position:fixed;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:56px 16px 18px;gap:10px;pointer-events:none;
+}
+body.playing .play-ui{display:flex}
+.landmark-tag{
+  padding:4px 12px;border:1px solid rgba(255,168,38,.65);border-radius:3px;
+  background:rgba(6,5,4,.75);color:var(--amber);
+  font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+}
+.phase-head{
+  font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(22px,4.5vw,32px);
+  letter-spacing:.05em;text-transform:uppercase;color:var(--cream);text-align:center;
+  text-shadow:0 2px 10px rgba(0,0,0,.9);line-height:1.05;
+}
+.phase-sub{
+  font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);
+  text-shadow:0 1px 6px rgba(0,0,0,.95);text-align:center;
+}
+.cue-ring{width:76px;height:76px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.meter-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:5px;background:rgba(6,5,4,.76);border:1px solid rgba(243,239,230,.2)}
+.meter-lbl{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-width:62px;color:var(--cream)}
+.bars{position:relative;display:flex;gap:3px;align-items:center}
+.bar-seg{width:8px;height:11px;border:1px solid rgba(243,239,230,.45);border-radius:1px;transition:background .06s}
+.bar-seg.on{background:var(--cream);border-color:var(--cream)}
+.bar-seg.hot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 6px rgba(255,168,38,.7)}
+.thresh{position:absolute;top:-4px;bottom:-4px;left:62%;width:2px;background:var(--amber);box-shadow:0 0 6px var(--amber)}
+
+.hold-btn{
+  pointer-events:auto;appearance:none;min-height:46px;padding:10px 26px;border:2px solid var(--amber);border-radius:4px;
+  background:rgba(255,168,38,.18);color:var(--cream);cursor:pointer;touch-action:none;
+  font-family:"Oswald",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .12s,transform .12s var(--ease-out),color .12s;
+}
+.hold-btn:hover{background:rgba(255,168,38,.32)}
+.hold-btn.down,.hold-btn:active{background:var(--amber);color:#060504;transform:scale(.97)}
+.hold-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Stage 3: TIR-01 GROUND LINK amber terminal for Recovery Log */
+.terminal{
+  position:fixed;inset:0;z-index:7;display:none;flex-direction:column;justify-content:center;align-items:center;
+  background:#060504;color:var(--amber);padding:54px 20px 20px;text-align:center;gap:14px;
+}
+.terminal.on{display:flex}
+.term-kicker{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c77d19}
+.term-q{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(18px,3.8vw,28px);letter-spacing:.04em;text-transform:uppercase;max-width:34ch;line-height:1.15;color:var(--amber)}
+.term-choices{display:grid;grid-template-columns:repeat(2,minmax(130px,220px));gap:14px;width:min(100%,460px);margin-top:4px}
+.choice{
+  appearance:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 12px;
+  border:2px solid var(--amber);border-radius:4px;background:rgba(255,168,38,.06);color:var(--amber);cursor:pointer;
+  font-family:"Oswald",sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .14s,color .14s,transform .14s var(--ease-out);
+}
+.choice svg{width:54px;height:54px}
+.choice:hover,.choice:focus-visible{background:var(--amber);color:#060504;outline:none}
+.choice:hover svg *,.choice:focus-visible svg *{stroke:#060504}
+.choice:active{transform:scale(.97)}
+.choice small{font-size:11px;opacity:.8;letter-spacing:.1em}
+
+/* Attract + result */
+.center{
+  position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;cursor:pointer;
+  background:radial-gradient(ellipse at center,rgba(12,9,7,.45),rgba(12,9,7,.76));
+}
+.title{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(34px,9vw,72px);line-height:1;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.title::after{content:"";display:block;width:58%;height:5px;margin:12px auto 0;border-radius:3px;background:var(--amber)}
+.sub{margin-top:14px;font-family:"Oswald",sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.result{
+  position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;background:rgba(6,5,4,.94);color:var(--amber);
+}
+.result.on{display:flex}
+.result h2{margin:0;font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(26px,6vw,44px);letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+.result h2::after{content:"";display:block;width:52px;height:4px;margin:10px auto 0;background:var(--amber)}
+.result.lose h2{color:#f3efe6}
+.result.lose h2::after{background:#8a5a12}
+.result p{max-width:42ch;margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--cream)}
+.debrief-bar{display:flex;gap:3px;width:min(320px,82vw);height:14px;margin-top:14px}
+.debrief-bar span{display:block;height:100%}
+.again{
+  margin-top:18px;min-height:42px;padding:9px 22px;border:2px solid var(--amber);border-radius:4px;cursor:pointer;
+  background:var(--amber);color:#060504;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+}
+.again:hover{background:#ffc15e}
+@media (max-width:520px){
+  .telemetry{padding:46px 12px 10px}
+  .cue-ring{width:62px;height:62px}
+  .bar-seg{width:6px;height:10px}
+  .term-choices{grid-template-columns:1fr 1fr;gap:10px}
+  .choice svg{width:42px;height:42px}
+}
+</style>
+</head>
+<body class="attract">
+<div id="stage"><div id="cam"></div></div>
+
+<div class="hud" aria-hidden="true">
+  <svg class="clock" viewBox="0 0 24 24"><circle class="bg" cx="12" cy="12" r="9"/><circle class="arc" id="clockArc" cx="12" cy="12" r="9"/></svg>
+  <span class="cmd" id="hudCmd">TIR-01 NAVCAM</span>
+  <span class="count" id="count">LINK 1 / 3</span>
+</div>
+
+<div class="telemetry" aria-hidden="true">
+  <div class="tel-top">
+    <div class="tel-left">
+      <span>MARS DAY 1 · 15:49</span>
+      <span class="rec">REC · UE5 BCI SIM</span>
+    </div>
+    <div class="tel-right">
+      <div class="eeg-mini"><span>EEG</span><span class="eeg-dot" id="ed1"></span><span class="eeg-dot" id="ed2"></span><span class="eeg-dot" id="ed3"></span><span id="eegPct">13/14</span></div>
+      <span>BATT 87%</span>
+    </div>
+  </div>
+</div>
+
+<div class="play-ui" id="playUi">
+  <div class="landmark-tag" id="landmarkTag">LANDMARK AHEAD: OLD ROVER</div>
+  <div class="phase-head" id="phaseHead">LEAN + THINK FORWARD</div>
+  <div class="phase-sub" id="phaseSub">HOLD TO DRIVE PAST THE FLAGS</div>
+  <svg class="cue-ring" id="cueRing" viewBox="-48 -48 96 96" aria-hidden="true">
+    <circle cx="0" cy="0" r="38" fill="rgba(6,5,4,.58)" stroke="rgba(243,239,230,.24)" stroke-width="5"/>
+    <circle id="ringArc" cx="0" cy="0" r="38" fill="none" stroke="#ffa826" stroke-width="5" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90)"/>
+    <g id="iconDrive" fill="none" stroke="#f3efe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-13" y="6" width="26" height="8"/><rect x="-19" y="9" width="6" height="12"/><rect x="13" y="9" width="6" height="12"/>
+      <path d="M6 6V-1"/><rect x="2" y="-6" width="9" height="5"/>
+      <path d="M-6 -12L0 -17L6 -12" stroke="#ffa826" stroke-width="2.6"/>
+      <path d="M-6 -19L0 -24L6 -19" stroke="rgba(243,239,230,.5)" stroke-width="2.2"/>
+    </g>
+    <g id="iconGrab" fill="none" stroke="#f3efe6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <path d="M0 -24V-11"/><path d="M0 -11L-13 -3L-9 11"/><path d="M0 -11L13 -3L9 11"/>
+      <rect x="-6" y="7" width="12" height="11" fill="#ffa826" stroke="#ffa826"/>
+    </g>
+  </svg>
+  <div class="meter-row" aria-hidden="true">
+    <span class="meter-lbl" id="meterLbl">FORWARD</span>
+    <div class="bars" id="bars"><span class="thresh"></span></div>
+  </div>
+  <button class="hold-btn" id="holdBtn" type="button">HOLD: THINK FORWARD (SPACE / ↑)</button>
+</div>
+
+<div class="terminal" id="terminal" role="group" aria-label="Recovery Log memory check">
+  <div class="term-kicker">TIR-01 GROUND LINK · RECOVERY LOG</div>
+  <div class="term-q">PARACHUTE CLOTH · RECOVERED NEAR WHICH LANDMARK?</div>
+  <div class="term-choices">
+    <button class="choice" id="chLeft" type="button" data-pick="heli">
+      <svg viewBox="-48 -48 96 96" aria-hidden="true"><path d="M-28 -22H28M-22 -14H22M0 -30V-4" fill="none" stroke="#ffa826" stroke-width="3" stroke-linecap="round"/><rect x="-9" y="-4" width="18" height="14" fill="none" stroke="#ffa826" stroke-width="3"/><path d="M-9 10L-22 34M9 10L22 34" fill="none" stroke="#ffa826" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>HELICOPTER</span>
+      <small>← LEAN LEFT</small>
+    </button>
+    <button class="choice" id="chRight" type="button" data-pick="rover">
+      <svg viewBox="-48 -48 96 96" aria-hidden="true"><path d="M-30 2L-14 -8H14L30 2L14 10H-14Z" fill="none" stroke="#ffa826" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -8V-26" fill="none" stroke="#ffa826" stroke-width="3"/><rect x="-14" y="-33" width="16" height="7" fill="none" stroke="#ffa826" stroke-width="2.5"/><rect x="-26" y="16" width="9" height="14" fill="none" stroke="#ffa826" stroke-width="2.5"/><rect x="-4" y="18" width="9" height="14" fill="none" stroke="#ffa826" stroke-width="2.5"/><rect x="17" y="16" width="9" height="14" fill="none" stroke="#ffa826" stroke-width="2.5"/></svg>
+      <span>OLD ROVER</span>
+      <small>LEAN RIGHT →</small>
+    </button>
+  </div>
+</div>
+
+<div class="center" id="center" role="button" tabindex="0" aria-label="Start Think It Rover demo">
+  <div class="title" id="bigTitle">Think It Rover</div>
+  <div class="sub" id="bigSub">Tap or press Space to link headset</div>
+</div>
+
+<div class="result" id="result" role="status" aria-live="polite">
+  <h2 id="resTitle">MISSION COMPLETE</h2>
+  <p id="resNote"></p>
+  <div class="debrief-bar" aria-hidden="true">
+    <span style="flex:58;background:#ffa826"></span>
+    <span style="flex:24;background:#ffe0a8"></span>
+    <span style="flex:18;border:2px solid #ffa826;background:#060504"></span>
+  </div>
+  <button class="again" id="again" type="button">Run Mission Again</button>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), b = document.body;
+  if (q.has('embed')) b.classList.add('embed');
+  var cam = document.getElementById('cam'),
+      center = document.getElementById('center'),
+      res = document.getElementById('result'),
+      resT = document.getElementById('resTitle'),
+      resN = document.getElementById('resNote'),
+      again = document.getElementById('again'),
+      arc = document.getElementById('clockArc'),
+      count = document.getElementById('count'),
+      ringArc = document.getElementById('ringArc'),
+      phaseHead = document.getElementById('phaseHead'),
+      phaseSub = document.getElementById('phaseSub'),
+      landmarkTag = document.getElementById('landmarkTag'),
+      meterLbl = document.getElementById('meterLbl'),
+      holdBtn = document.getElementById('holdBtn'),
+      iconDrive = document.getElementById('iconDrive'),
+      iconGrab = document.getElementById('iconGrab'),
+      terminal = document.getElementById('terminal'),
+      barsEl = document.getElementById('bars'),
+      eds = [document.getElementById('ed1'), document.getElementById('ed2'), document.getElementById('ed3')];
+
+  var CIRC = 2 * Math.PI * 9, RING = 2 * Math.PI * 38;
+  arc.style.strokeDasharray = String(CIRC);
+  var segs = [];
+  for (var i = 0; i < 16; i++) {
+    var s = document.createElement('span');
+    s.className = 'bar-seg';
+    barsEl.appendChild(s);
+    segs.push(s);
+  }
+
+  var state = 'attract', phase = 0, duration = 22, timeLeft = 22, holding = false, signal = 0, progress = 0, targetLandmark = 'rover', last = 0;
+  function setClock(f){ arc.style.strokeDashoffset = String(CIRC * (1 - Math.max(0, Math.min(1, f)))); }
+  function setRing(f){ ringArc.style.strokeDashoffset = String(RING * (1 - Math.max(0, Math.min(1, f)))); }
+  function setPhase(p){
+    phase = p; signal = 0; progress = 0; setRing(0); holding = false; holdBtn.classList.remove('down');
+    if (p === 1) {
+      count.textContent = 'LINK 1 / 3 · DRIVE';
+      landmarkTag.textContent = targetLandmark === 'rover' ? 'LANDMARK AHEAD: OLD ROVER' : 'LANDMARK AHEAD: HELICOPTER';
+      phaseHead.textContent = 'LEAN + THINK FORWARD';
+      phaseSub.textContent = 'HOLD SIGNAL ABOVE THE AMBER MARK';
+      meterLbl.textContent = 'FORWARD';
+      holdBtn.textContent = 'HOLD: THINK FORWARD (SPACE / ↑)';
+      iconDrive.style.display = ''; iconGrab.style.display = 'none';
+      terminal.classList.remove('on');
+    } else if (p === 2) {
+      count.textContent = 'LINK 2 / 3 · GRAB';
+      landmarkTag.textContent = targetLandmark === 'rover' ? 'PARACHUTE CLOTH AT OLD ROVER' : 'PARACHUTE CLOTH AT HELICOPTER';
+      phaseHead.textContent = 'RAISE BROWS · REACH OUT';
+      phaseSub.textContent = 'HOLD TO RECOVER THE PARACHUTE CLOTH';
+      meterLbl.textContent = 'GRAB';
+      holdBtn.textContent = 'HOLD: REACH & GRAB (SPACE / ↑)';
+      iconDrive.style.display = 'none'; iconGrab.style.display = '';
+      terminal.classList.remove('on');
+    } else if (p === 3) {
+      count.textContent = 'LINK 3 / 3 · MEMORY LOG';
+      b.classList.remove('playing');
+      terminal.classList.add('on');
+      document.getElementById('chLeft').focus({preventScroll:true});
+    }
+  }
+  function start(){
+    state = 'play'; duration = 24; timeLeft = duration; setClock(1);
+    targetLandmark = Math.random() < 0.5 ? 'rover' : 'heli';
+    res.classList.remove('on', 'lose'); center.style.display = 'none';
+    b.classList.remove('attract'); b.classList.add('playing');
+    cam.style.transform = 'scale(1) translate3d(0,0,0)';
+    setPhase(1);
+  }
+  function finish(win, note){
+    if (state !== 'play') return;
+    state = 'done'; holding = false; b.classList.remove('playing'); terminal.classList.remove('on');
+    resT.textContent = win ? 'MISSION COMPLETE' : 'SIGNAL LOST';
+    resN.textContent = note;
+    res.classList.toggle('lose', !win);
+    res.classList.add('on');
+    again.focus({preventScroll:true});
+    try { if (window.parent !== window) window.parent.postMessage({source:'tamu-microgame', game:'rover', type:'result', win:win}, '*'); } catch (e) {}
+  }
+
+  function pressOn(e){ if (state === 'play' && phase < 3) { if (e && e.cancelable) e.preventDefault(); holding = true; holdBtn.classList.add('down'); } }
+  function pressOff(){ holding = false; holdBtn.classList.remove('down'); }
+  holdBtn.addEventListener('pointerdown', pressOn);
+  window.addEventListener('pointerup', pressOff);
+  window.addEventListener('pointercancel', pressOff);
+  center.addEventListener('click', start);
+  again.addEventListener('click', start);
+
+  document.querySelectorAll('.choice').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (state !== 'play' || phase !== 3) return;
+      var ok = btn.dataset.pick === targetLandmark;
+      var rightName = targetLandmark === 'rover' ? 'Old Rover' : 'Helicopter';
+      finish(ok, ok
+        ? 'Parachute cloth recovered and Recovery Log verified (' + rightName + '). Body lean, facial cue, and EEG link synced.'
+        : 'Ground expected ' + rightName + '. In Think It Rover, memory checks reinforce spatial recall alongside EEG and embodied controls.');
+    });
+  });
+
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { try { if (window.parent !== window) window.parent.postMessage({source:'tamu-microgame', type:'escape'}, '*'); } catch (x) {} return; }
+    if (state === 'attract' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); start(); return; }
+    if (state === 'play' && phase < 3 && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W')) { e.preventDefault(); pressOn(); }
+    if (state === 'play' && phase === 3 && e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('chLeft').click(); }
+    if (state === 'play' && phase === 3 && e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('chRight').click(); }
+  });
+  window.addEventListener('keyup', function(e){
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') pressOff();
+  });
+
+  function loop(ts){
+    var dt = Math.min((ts - (last || ts)) / 1000, 0.05); last = ts;
+    if (state === 'play') {
+      timeLeft -= dt; setClock(timeLeft / duration);
+      if (timeLeft <= 0) { finish(false, 'Uplink window closed. Hold Space or the rover button to keep your EEG + body signal above the amber mark.'); }
+      else if (phase === 1 || phase === 2) {
+        signal = Math.max(0.12, Math.min(1, signal + (holding ? dt * 1.45 : -dt * 0.95)));
+        var lit = Math.round(signal * segs.length);
+        for (var i = 0; i < segs.length; i++) {
+          segs[i].classList.toggle('on', i < lit && i < 10);
+          segs[i].classList.toggle('hot', i < lit && i >= 10);
+        }
+        eds.forEach(function(d, k){ d.classList.toggle('lit', signal > 0.35 + k * 0.2); });
+        if (signal >= 0.62) {
+          progress = Math.min(1, progress + dt * (phase === 1 ? 0.56 : 0.62));
+          setRing(progress);
+          var z = phase === 1 ? 1 + progress * 0.14 : 1.14 + progress * 0.08;
+          var shiftY = phase === 1 ? -progress * 10 : -10 - progress * 8;
+          cam.style.transform = 'scale(' + z.toFixed(3) + ') translate3d(0,' + shiftY.toFixed(1) + 'px,0)';
+          if (progress >= 1) setPhase(phase + 1);
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

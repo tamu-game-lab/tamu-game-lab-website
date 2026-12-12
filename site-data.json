@@ -1,0 +1,281 @@
+{
+  "site": {
+    "name": "Texas A&M Game Lab",
+    "shortName": "TAMU Game Lab",
+    "url": "https://tamu.games",
+    "tagline": "Texas A&M Game Lab — TAMU Game Design, serious games, therapeutic games, educational games, XR, accessible BCI gaming, and AI in games.",
+    "heroLead": "Game design, serious games, and XR research for health, learning, and accessibility.",
+    "email": "bryankim@tamu.edu",
+    "college": "College of Performance, Visualization & Fine Arts",
+    "collegeShort": "PVFA",
+    "collegeUrl": "https://pvfa.tamu.edu/",
+    "university": "Texas A&M University",
+    "universityUrl": "https://www.tamu.edu/",
+    "location": "College Station, Texas",
+    "ogImage": "https://tamu.games/assets/og-card.jpg"
+  },
+  "director": {
+    "name": "Dr. Bryan Kim",
+    "role": "Director · Assistant Professor of Game Design",
+    "credential": "Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States).",
+    "photo": "assets/people/bryan-kim.webp",
+    "url": "https://bryankim.org/",
+    "pvfaUrl": "https://pvfa.tamu.edu/staff/bryan-kim/",
+    "scholarUrl": "https://scholar.google.com/citations?user=o9k2tG0AAAAJ&hl=en",
+    "linkedinUrl": "https://www.linkedin.com/in/bryankimg/"
+  },
+  "people": [
+    {
+      "name": "Dr. Bryan Kim",
+      "role": "Director · Assistant Professor of Game Design",
+      "detail": "Serious & therapeutic games, educational games, XR, accessible BCI gaming, and AI in games. Ph.D. in Critical Game Design (RPI, first U.S. Ph.D. program in the field).",
+      "photo": "assets/people/bryan-kim.webp",
+      "linkText": "bryankim.org",
+      "linkUrl": "https://bryankim.org/"
+    },
+    {
+      "name": "Katie Clark",
+      "role": "VCIM Ph.D. Student",
+      "detail": "Embodied and XR museum experiences, creative aging, and accessible interactive systems.",
+      "photo": "assets/people/katie-clark.webp",
+      "linkText": "katie-clark.framer.website",
+      "linkUrl": "https://katie-clark.framer.website"
+    }
+  ],
+  "partnerLabs": [
+    {
+      "name": "Soft Interaction Lab",
+      "org": "Texas A&M · PVFA",
+      "logo": "assets/collaborators/soft-interaction-lab.png",
+      "url": "https://www.softinteraction.com"
+    },
+    {
+      "name": "REGAL Lab",
+      "org": "University of Maryland",
+      "logo": "assets/collaborators/regal-lab.png",
+      "url": "https://regal.umd.edu/"
+    }
+  ],
+  "facultyCollaborators": [
+    {
+      "name": "Dr. Alessandro Fadini",
+      "role": "Music & Interarts · PVFA",
+      "photo": "assets/collaborators/alessandro-fadini.webp",
+      "url": "https://pvfa.tamu.edu/staff/alessandro-fadini/"
+    },
+    {
+      "name": "Dr. Lu Tang",
+      "role": "Health Communication · Texas A&M",
+      "photo": "assets/collaborators/lu-tang.webp",
+      "url": "https://lutang.org/"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "health",
+      "title": "Health & Therapy",
+      "color": "#c8521f",
+      "filter": "health",
+      "summary": "Digital therapeutics, Alzheimer's cognitive training, and rehabilitation."
+    },
+    {
+      "id": "learning",
+      "title": "Learning",
+      "color": "#2e6fd8",
+      "filter": "learning",
+      "summary": "Serious and educational games built for reasoning and skill transfer."
+    },
+    {
+      "id": "xr",
+      "title": "XR, BCI & AI",
+      "color": "#7d53c8",
+      "filter": "xr",
+      "summary": "Mixed reality, 14-channel EEG accessibility, and human-centered AI."
+    }
+  ],
+  "courses": [
+    {"code": "VIST 205", "title": "Visualization Studio I"},
+    {"code": "VIST 305", "title": "Visualization Studio II"},
+    {"code": "VIST 405", "title": "Visualization Studio III"},
+    {"code": "VIST 386", "title": "Game Design I"},
+    {"code": "VIST 428 / VIZA 638", "title": "Advanced Game Design"},
+    {"code": "VIST 487 / CSCE 443", "title": "Game Development"}
+  ],
+  "officialLinks": [
+    {"label": "B.S. in Visualization", "url": "https://pvfa.tamu.edu/academics/visualization-program/b-s-in-visualization/"},
+    {"label": "Game Design & Development Minor", "url": "https://pvfa.tamu.edu/academics/visualization-program/minor-in-game-design-and-development/"},
+    {"label": "Ph.D. in Visual Computing & Interactive Media", "url": "https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/"}
+  ],
+  "projects": [
+    {
+      "id": "think-it-rover",
+      "badge": "Unreal Engine · BCI",
+      "title": "Think It Rover",
+      "hook": "Unreal Engine Mars rover BCI game for Alzheimer's cognitive training",
+      "color": "#d97706",
+      "categories": ["health", "xr", "accessibility"],
+      "tags": ["Unreal Engine", "Alzheimer's", "EEG BCI", "Accessibility"],
+      "blurb": "An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.",
+      "words": "Built in Unreal Engine for Alzheimer's and accessible cognitive gaming: pilot rover TIR-01 with body lean, eyebrow cues, and EEG mental commands, then confirm Recovery Log landmarks from memory.",
+      "collabs": [],
+      "image": "assets/projects/think-it-rover.webp",
+      "alt": "Think It Rover Unreal Engine Mars exploration view with glowing amber flags, rover tracks, and a recovery beacon",
+      "clip": "",
+      "game": "games/rover.html",
+      "howto": "Hold Space or the rover button to keep signal above the amber mark, grab the piece, then confirm the Recovery Log landmark.",
+      "media": []
+    },
+    {
+      "id": "creative-care",
+      "title": "Creative Care",
+      "hook": "XR reminiscence therapy for older adults",
+      "color": "#f2b21c",
+      "categories": ["health", "xr", "accessibility"],
+      "tags": ["XR / VR", "Creative Aging", "Therapeutic Game"],
+      "blurb": "Familiar scenes, music, and personal photographs rebuilt as gentle XR spaces supporting reminiscence therapy for older adults.",
+      "words": "In XR you keep sight of your surroundings, then step inside a personal photograph and share memories from within it.",
+      "collabs": [{"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"}],
+      "image": "assets/projects/creative-care.webp",
+      "alt": "Creative Care XR reminiscence therapy scene",
+      "clip": "assets/clips/creative-care-1.mp4",
+      "game": "games/step.html",
+      "howto": "Tap the photo to step inside. Drag or use arrow keys to look around, then tap the three moments.",
+      "media": [
+        {"kind": "clip", "src": "assets/clips/creative-care-1.mp4", "poster": "assets/clips/creative-care-1.webp", "label": "Place it in the projector", "alt": "Creative Care headset footage: photo stands in the projector"},
+        {"kind": "clip", "src": "assets/clips/creative-care-2.mp4", "poster": "assets/clips/creative-care-2.webp", "label": "Step into the scene", "alt": "Creative Care headset footage: looking across open fields with a hot air balloon"}
+      ]
+    },
+    {
+      "id": "eye-rehab",
+      "title": "Eye Rehab",
+      "hook": "Eye-tracking VR vision rehabilitation",
+      "color": "#2e6fd8",
+      "categories": ["health", "xr", "accessibility"],
+      "tags": ["Digital Therapeutics", "Eye-Tracking VR", "Vision Rehab"],
+      "blurb": "Clinical vision-training exercises redesigned as playable eye-tracking VR levels with session-level gaze measurement.",
+      "words": "Eye-tracking VR on the Pico 4, training saccades and smooth pursuit for patients with sixth-nerve palsy.",
+      "collabs": [],
+      "image": "assets/projects/eye-rehab.webp",
+      "alt": "Eye Rehab VR screenshot in a snowy forest",
+      "clip": "assets/clips/eye-rehab-2.mp4",
+      "game": "games/follow.html",
+      "howto": "Your pointer stands in for your eyes. Track the moving light with a mouse, finger, or arrow keys.",
+      "media": [
+        {"kind": "clip", "src": "assets/clips/eye-rehab-2.mp4", "poster": "assets/clips/eye-rehab-2.webp", "label": "Gazing and fishing", "alt": "Eye Rehab VR gameplay: gaze-controlled fishing"},
+        {"kind": "clip", "src": "assets/clips/eye-rehab-1.mp4", "poster": "assets/clips/eye-rehab-1.webp", "label": "Targeting snowmen", "alt": "Eye Rehab VR gameplay: gaze aiming in snowy forest"}
+      ]
+    },
+    {
+      "id": "xr-piano",
+      "title": "XR Piano / 88 Dimension",
+      "hook": "Mixed-reality jazz improvisation",
+      "color": "#7d53c8",
+      "categories": ["xr", "learning"],
+      "tags": ["Mixed Reality", "Music & XR", "Game Design"],
+      "blurb": "A passthrough mixed-reality layer over an acoustic piano that transforms live jazz improvisation into playable visual worlds.",
+      "words": "Progress through dimensions unlocked by jazz harmony—improvisation as a world you climb through in XR.",
+      "collabs": [{"name": "Dr. Alessandro Fadini", "url": "https://pvfa.tamu.edu/staff/alessandro-fadini/"}],
+      "image": "assets/projects/xr-piano.webp",
+      "alt": "XR Piano / 88 Dimension mixed-reality cockpit over a keyboard",
+      "clip": "assets/clips/xr-piano-1.mp4",
+      "game": "games/play.html",
+      "howto": "Play the lit keys in order by tapping or typing A–J (white) and W E T Y U (black).",
+      "media": [
+        {"kind": "clip", "src": "assets/clips/xr-piano-1.mp4", "poster": "assets/clips/xr-piano-1.webp", "label": "Notes fire cannons", "alt": "88 Dimension footage: hands play keyboard inside cockpit"},
+        {"kind": "clip", "src": "assets/clips/xr-piano-2.mp4", "poster": "assets/clips/xr-piano-2.webp", "label": "Wormhole", "alt": "88 Dimension footage: wormhole opens above keyboard"},
+        {"kind": "yt", "id": "vroCOqQqm3k", "title": "Performance demo of 88 Dimensions", "label": "Performance demo"}
+      ]
+    },
+    {
+      "id": "lob-game",
+      "title": "LOB Game",
+      "hook": "Strategy game for construction education",
+      "color": "#ee8a1f",
+      "categories": ["learning"],
+      "tags": ["Serious Game", "Construction Science", "Simulation"],
+      "blurb": "A construction-science strategy game about job-site logistics, crew sequencing, and Line-of-Balance scheduling.",
+      "words": "Play as the construction manager smoothing Line-of-Balance schedules built directly with industry partners.",
+      "collabs": [
+        {"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"},
+        {"name": "Dr. Zofia Rybkowski", "url": "https://www.arch.tamu.edu/directory/zofia-k-rybkowski/"},
+        {"name": "Dr. H. David Jeong", "url": "https://www.arch.tamu.edu/directory/h-david-jeong/"}
+      ],
+      "image": "assets/projects/lob-game.webp",
+      "alt": "LOB Game construction job site with cranes and excavators",
+      "clip": "assets/clips/lob-game-2.mp4",
+      "game": "games/smooth.html",
+      "howto": "Drag the pipe crew's handles or use arrow keys until no schedule lines cross.",
+      "media": [
+        {"kind": "clip", "src": "assets/clips/lob-game-2.mp4", "poster": "assets/clips/lob-game-2.webp", "label": "Excavation", "alt": "LOB Game excavator digging trench"},
+        {"kind": "clip", "src": "assets/clips/lob-game-1.mp4", "poster": "assets/clips/lob-game-1.webp", "label": "Pipe laying", "alt": "LOB Game overhead crane laying pipe"}
+      ]
+    },
+    {
+      "id": "social-media-literacy",
+      "title": "Social Media Literacy",
+      "hook": "AI-assisted game for recognizing feed manipulation",
+      "color": "#e0443a",
+      "categories": ["learning", "ai"],
+      "tags": ["AI in Gaming", "Educational Game", "Serious Game"],
+      "blurb": "A serious game helping teenagers spot phishing, misinformation, and manipulation in social feeds with LLM-assisted debriefing.",
+      "words": "Players encounter real manipulation tactics in play and reflect through interactive debrief dialogue.",
+      "collabs": [{"name": "Dr. Lu Tang", "url": "https://lutang.org/"}],
+      "image": "assets/projects/social-media-literacy.webp",
+      "alt": "Social Media Literacy game investigation desk",
+      "clip": "",
+      "game": "games/flag.html",
+      "howto": "Two posts in the feed are phishing. Flag both before time runs out.",
+      "media": []
+    },
+    {
+      "id": "math-education",
+      "title": "Math Education Game",
+      "hook": "Game-based math learning & AI assessment",
+      "color": "#13998f",
+      "categories": ["learning", "ai"],
+      "tags": ["Educational Game", "AI Assessment", "Serious Game"],
+      "blurb": "Spatial puzzle levels that build algebraic reasoning through experimentation, paired with AI-driven game-based learning assessment.",
+      "words": "Built with REGAL Lab at the University of Maryland to unite algebraic reasoning with playful spatial routes.",
+      "collabs": [{"name": "Dr. Fengfeng Ke, UMD", "url": "https://regal.umd.edu/"}],
+      "image": "assets/projects/math-education.webp",
+      "alt": "Math Education Game city route map",
+      "clip": "",
+      "game": "games/deliver.html",
+      "howto": "Fly the drone to the point each order names. Tap the grid or use arrow keys + Space.",
+      "media": []
+    },
+    {
+      "id": "duorehab",
+      "title": "DuoRehab",
+      "hook": "Camera-scored rehab moves you act out",
+      "color": "#2e9e57",
+      "categories": ["health", "accessibility"],
+      "tags": ["Therapeutic Game", "Pose Tracking", "Accessibility"],
+      "blurb": "A physical rehabilitation rhythm game where real-time camera tracking scores how closely you match each therapeutic movement.",
+      "words": "You act out each guided stretch like a rhythm game while the camera scores form and consistency.",
+      "collabs": [],
+      "image": "assets/projects/duorehab.webp",
+      "alt": "DuoRehab session score screen",
+      "clip": "assets/clips/duorehab-1.mp4",
+      "game": "games/move.html",
+      "howto": "Press the matching arrow key or button as each move card reaches the ring.",
+      "media": [
+        {"kind": "clip", "src": "assets/clips/duorehab-1.mp4", "poster": "assets/clips/duorehab-1.webp", "label": "A session", "alt": "DuoRehab pose-tracked stretch session"}
+      ]
+    }
+  ],
+  "faqSchemaOnly": [
+    {
+      "q": "Who directs the Texas A&M Game Lab?",
+      "a": "Dr. Bryan Kim, tenure-track Assistant Professor of Game Design in Texas A&M University's College of Performance, Visualization & Fine Arts (PVFA), Faculty Fellow at the Institute for Applied Creativity, and Core Faculty in the Ph.D. in Visual Computing & Interactive Media (VCIM). He earned his Ph.D. in Critical Game Design from Rensselaer Polytechnic Institute—the first Ph.D.-granting program in Critical Game Design in the United States."
+    },
+    {
+      "q": "What game design courses does Dr. Bryan Kim teach at Texas A&M?",
+      "a": "Dr. Bryan Kim teaches VIST 205, VIST 305, VIST 405, VIST 386 (Game Design I), VIST 428 / VIZA 638 (Advanced Game Design), and VIST 487 / CSCE 443 (Game Development) at Texas A&M University."
+    },
+    {
+      "q": "What research areas does the Texas A&M Game Lab focus on?",
+      "a": "Serious games, therapeutic games and digital therapeutics, educational games, game design and development, XR/VR/MR game research, accessible and brain-computer interface (EEG/BCI) gaming including Think It Rover for Alzheimer's cognitive training, and AI in gaming."
+    }
+  ]
+}

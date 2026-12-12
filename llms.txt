@@ -1,0 +1,42 @@
+# Texas A&M Game Lab (tamu.games)
+
+> Research lab at Texas A&M University's College of Performance, Visualization & Fine Arts (PVFA), directed by tenure-track Assistant Professor of Game Design Dr. Bryan Kim.
+
+## Director & Credentials
+- **Dr. Bryan Kim** (https://bryankim.org/) — Tenure-track Assistant Professor of Game Design (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity (IAC), and Core Faculty in the Ph.D. in Visual Computing & Interactive Media (VCIM).
+- **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University. Former Fortnite Battle Royale Producer at Epic Games and Founder of MeDKit.
+- **Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR/VR/MR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, and Human-Centered AI in Gaming.
+
+## Site Pages
+- [Home & Playable Showcase](https://tamu.games/)
+- [All 8 Playable Projects](https://tamu.games/projects/)
+- [About, People & Courses](https://tamu.games/about/)
+- [Connect (4-Town Interactive Map)](https://tamu.games/connect/)
+
+## Courses Taught by Dr. Bryan Kim at Texas A&M
+- VIST 205: Visualization Studio I
+- VIST 305: Visualization Studio II
+- VIST 405: Visualization Studio III
+- VIST 386: Game Design I
+- VIST 428 / VIZA 638: Advanced Game Design
+- VIST 487 / CSCE 443: Game Development
+
+## Official Texas A&M PVFA Degree Pages
+- [B.S. in Visualization](https://pvfa.tamu.edu/academics/visualization-program/b-s-in-visualization/)
+- [Game Design & Development Minor](https://pvfa.tamu.edu/academics/visualization-program/minor-in-game-design-and-development/)
+- [Ph.D. in Visual Computing & Interactive Media](https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/)
+
+## Active Research Prototypes
+- [Think It Rover](https://tamu.games/projects/think-it-rover/): Unreal Engine Mars rover BCI game for Alzheimer's cognitive training — An Unreal Engine Mars exploration game pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.
+- [Creative Care](https://tamu.games/projects/creative-care/): XR reminiscence therapy for older adults — Familiar scenes, music, and personal photographs rebuilt as gentle XR spaces supporting reminiscence therapy for older adults.
+- [Eye Rehab](https://tamu.games/projects/eye-rehab/): Eye-tracking VR vision rehabilitation — Clinical vision-training exercises redesigned as playable eye-tracking VR levels with session-level gaze measurement.
+- [XR Piano / 88 Dimension](https://tamu.games/projects/xr-piano/): Mixed-reality jazz improvisation — A passthrough mixed-reality layer over an acoustic piano that transforms live jazz improvisation into playable visual worlds.
+- [LOB Game](https://tamu.games/projects/lob-game/): Strategy game for construction education — A construction-science strategy game about job-site logistics, crew sequencing, and Line-of-Balance scheduling.
+- [Social Media Literacy](https://tamu.games/projects/social-media-literacy/): AI-assisted game for recognizing feed manipulation — A serious game helping teenagers spot phishing, misinformation, and manipulation in social feeds with LLM-assisted debriefing.
+- [Math Education Game](https://tamu.games/projects/math-education/): Game-based math learning & AI assessment — Spatial puzzle levels that build algebraic reasoning through experimentation, paired with AI-driven game-based learning assessment.
+- [DuoRehab](https://tamu.games/projects/duorehab/): Camera-scored rehab moves you act out — A physical rehabilitation rhythm game where real-time camera tracking scores how closely you match each therapeutic movement.
+
+## Contact
+- Email: bryankim@tamu.edu
+- Personal Site: https://bryankim.org/
+- Official PVFA Profile: https://pvfa.tamu.edu/staff/bryan-kim/
