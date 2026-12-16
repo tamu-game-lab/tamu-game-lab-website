@@ -119,7 +119,7 @@
       "words": "Built in Unreal Engine for Alzheimer's and accessible cognitive gaming: pilot rover TIR-01 with body lean, eyebrow cues, and EEG mental commands, then confirm Recovery Log landmarks from memory.",
       "collabs": [],
       "image": "assets/projects/think-it-rover.webp",
-      "alt": "Think It Rover TIR-01 Ground Link screen showing headset run menu and 14-sensor EMOTIV EEG contact map",
+      "alt": "Think It Rover Unreal Engine NAVCAM view on Mars showing the rover arm, trail flags, lander, and Think Forward BCI prompt",
       "clip": "",
       "game": "games/rover.html",
       "howto": "Hold Space or the rover button to keep signal above the amber mark, grab the piece, then confirm the Recovery Log landmark.",

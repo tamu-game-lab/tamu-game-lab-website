@@ -18,93 +18,69 @@ html,body{
   font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
   -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
 }
-#stage{position:fixed;inset:0;overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden;background:#0a0806}
 #cam{
-  position:absolute;inset:-8%;
-  background:
-    radial-gradient(ellipse 68% 42% at 50% 62%, rgba(217,119,6,.28) 0%, rgba(124,52,18,.18) 44%, rgba(16,11,8,0) 76%),
-    linear-gradient(to bottom, #0b0908 0%, #1a110c 46%, #2c1910 58%, #1d120c 78%, #0d0907 100%);
-  transform:scale(1) translate3d(0,0,0);transition:filter .35s var(--ease-out);will-change:transform;
+  position:absolute;inset:-6%;
+  transform:scale(1) translate3d(0,0,0);transition:transform .16s linear;will-change:transform;
 }
-#cam::before{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(to bottom, transparent 0 53.5%, rgba(255,168,38,.42) 53.5% 54%, transparent 54% 100%),
-    repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,168,38,.09) 78px 79px),
-    repeating-linear-gradient(to bottom, transparent 0 56px, rgba(255,168,38,.08) 56px 57px);
-  mask-image:linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.95) 54%, rgba(0,0,0,.45) 100%);
-  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.95) 54%, rgba(0,0,0,.45) 100%);
+.cam-layer{
+  position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;
+  transition:opacity .45s var(--ease-out);
 }
+#camFwd{background-image:url("../assets/projects/think-it-rover.webp");opacity:1}
+#camPiece{background-image:url("../assets/projects/think-it-rover-piece.webp");opacity:0}
+#cam.grab #camPiece{opacity:1}
 #cam::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 45%,rgba(22,17,13,.08) 0%,rgba(6,5,4,.72) 100%),
-             repeating-linear-gradient(to bottom,rgba(255,168,38,.035) 0 1px,transparent 1px 4px);
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(6,5,4,.48) 0%, rgba(6,5,4,0) 18%, rgba(6,5,4,0) 68%, rgba(6,5,4,.84) 100%);
 }
 .hud{
-  position:fixed;left:0;right:0;top:0;z-index:5;height:48px;
+  position:fixed;left:0;right:0;top:0;z-index:5;height:44px;
   display:flex;align-items:center;gap:10px;padding:0 16px;
   pointer-events:none;transition:opacity .2s var(--ease-out);
-  text-shadow:0 1px 3px rgba(0,0,0,.8);
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
 }
 body.embed .hud{padding-right:64px}
 body.attract .hud{opacity:0}
-.cmd{font-family:"Oswald",sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
-.clock{width:22px;height:22px;flex:none}
-.clock .bg{fill:none;stroke:rgba(243,239,230,.24);stroke-width:4}
+.cmd{font-family:"Oswald",sans-serif;font-weight:600;font-size:16px;letter-spacing:.07em;text-transform:uppercase;color:var(--cream)}
+.clock{width:20px;height:20px;flex:none}
+.clock .bg{fill:none;stroke:rgba(243,239,230,.28);stroke-width:4}
 .clock .arc{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px}
 .count{margin-left:auto;font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
 
-/* NAVCAM telemetry frame */
-.telemetry{
-  position:fixed;inset:0;z-index:4;pointer-events:none;
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:50px 18px 14px;
-}
-.tel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 3px #000}
-.tel-left{display:flex;flex-direction:column;gap:2px}
-.rec{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.9}
-.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#e0443a;box-shadow:0 0 8px #e0443a}
-.tel-right{display:flex;align-items:center;gap:10px;text-align:right}
-.eeg-mini{display:flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid rgba(255,168,38,.45);border-radius:3px;background:rgba(6,5,4,.58);color:var(--amber);font-size:11px}
-.eeg-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:.45;transition:opacity .12s,transform .12s}
-.eeg-dot.lit{opacity:1;transform:scale(1.25);box-shadow:0 0 8px var(--amber)}
-
-/* Active center cue + rover control */
+/* Compact bottom dock keeps real Unreal Mars terrain & robotic arm unobstructed */
 .play-ui{
-  position:fixed;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding:56px 16px 18px;gap:10px;pointer-events:none;
+  position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;align-items:center;
+  padding:10px 14px 14px;gap:8px;pointer-events:none;
 }
 body.playing .play-ui{display:flex}
 .landmark-tag{
-  padding:4px 12px;border:1px solid rgba(255,168,38,.65);border-radius:3px;
-  background:rgba(6,5,4,.75);color:var(--amber);
-  font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 11px;border:1px solid rgba(255,168,38,.7);border-radius:3px;
+  background:rgba(6,5,4,.82);color:var(--amber);
+  font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
 }
-.phase-head{
-  font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(22px,4.5vw,32px);
-  letter-spacing:.05em;text-transform:uppercase;color:var(--cream);text-align:center;
-  text-shadow:0 2px 10px rgba(0,0,0,.9);line-height:1.05;
+.dock{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;
+  padding:8px 14px;border-radius:7px;background:rgba(8,6,5,.86);
+  border:1px solid rgba(255,168,38,.36);box-shadow:0 10px 28px rgba(0,0,0,.6);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
-.phase-sub{
-  font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);
-  text-shadow:0 1px 6px rgba(0,0,0,.95);text-align:center;
-}
-.cue-ring{width:76px;height:76px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
-.meter-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:5px;background:rgba(6,5,4,.76);border:1px solid rgba(243,239,230,.2)}
-.meter-lbl{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-width:62px;color:var(--cream)}
+.cue-ring{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8))}
+.meter-row{display:flex;align-items:center;gap:8px}
+.meter-lbl{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
 .bars{position:relative;display:flex;gap:3px;align-items:center}
-.bar-seg{width:8px;height:11px;border:1px solid rgba(243,239,230,.45);border-radius:1px;transition:background .06s}
+.bar-seg{width:7px;height:11px;border:1px solid rgba(243,239,230,.45);border-radius:1px;transition:background .06s}
 .bar-seg.on{background:var(--cream);border-color:var(--cream)}
 .bar-seg.hot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 6px rgba(255,168,38,.7)}
 .thresh{position:absolute;top:-4px;bottom:-4px;left:62%;width:2px;background:var(--amber);box-shadow:0 0 6px var(--amber)}
 
 .hold-btn{
-  pointer-events:auto;appearance:none;min-height:46px;padding:10px 26px;border:2px solid var(--amber);border-radius:4px;
-  background:rgba(255,168,38,.18);color:var(--cream);cursor:pointer;touch-action:none;
-  font-family:"Oswald",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  pointer-events:auto;appearance:none;min-height:42px;padding:8px 20px;border:2px solid var(--amber);border-radius:4px;
+  background:rgba(255,168,38,.2);color:var(--cream);cursor:pointer;touch-action:none;
+  font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
   transition:background .12s,transform .12s var(--ease-out),color .12s;
 }
-.hold-btn:hover{background:rgba(255,168,38,.32)}
+.hold-btn:hover{background:rgba(255,168,38,.34)}
 .hold-btn.down,.hold-btn:active{background:var(--amber);color:#060504;transform:scale(.97)}
 .hold-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
@@ -156,59 +132,46 @@ body.playing .play-ui{display:flex}
 }
 .again:hover{background:#ffc15e}
 @media (max-width:520px){
-  .telemetry{padding:46px 12px 10px}
-  .cue-ring{width:62px;height:62px}
-  .bar-seg{width:6px;height:10px}
+  .cue-ring{width:38px;height:38px}
+  .bar-seg{width:5px;height:10px}
+  .dock{padding:6px 10px;gap:8px}
   .term-choices{grid-template-columns:1fr 1fr;gap:10px}
   .choice svg{width:42px;height:42px}
 }
 </style>
 </head>
 <body class="attract">
-<div id="stage"><div id="cam"></div></div>
+<div id="stage"><div id="cam"><div class="cam-layer" id="camFwd"></div><div class="cam-layer" id="camPiece"></div></div></div>
 
 <div class="hud" aria-hidden="true">
   <svg class="clock" viewBox="0 0 24 24"><circle class="bg" cx="12" cy="12" r="9"/><circle class="arc" id="clockArc" cx="12" cy="12" r="9"/></svg>
-  <span class="cmd" id="hudCmd">TIR-01 NAVCAM</span>
+  <span class="cmd" id="hudCmd">TIR-01</span>
   <span class="count" id="count">LINK 1 / 3</span>
-</div>
-
-<div class="telemetry" aria-hidden="true">
-  <div class="tel-top">
-    <div class="tel-left">
-      <span>MARS DAY 1 · 15:49</span>
-      <span class="rec">REC · UE5 BCI SIM</span>
-    </div>
-    <div class="tel-right">
-      <div class="eeg-mini"><span>EEG</span><span class="eeg-dot" id="ed1"></span><span class="eeg-dot" id="ed2"></span><span class="eeg-dot" id="ed3"></span><span id="eegPct">13/14</span></div>
-      <span>BATT 87%</span>
-    </div>
-  </div>
 </div>
 
 <div class="play-ui" id="playUi">
   <div class="landmark-tag" id="landmarkTag">LANDMARK AHEAD: OLD ROVER</div>
-  <div class="phase-head" id="phaseHead">LEAN + THINK FORWARD</div>
-  <div class="phase-sub" id="phaseSub">HOLD TO DRIVE PAST THE FLAGS</div>
-  <svg class="cue-ring" id="cueRing" viewBox="-48 -48 96 96" aria-hidden="true">
-    <circle cx="0" cy="0" r="38" fill="rgba(6,5,4,.58)" stroke="rgba(243,239,230,.24)" stroke-width="5"/>
-    <circle id="ringArc" cx="0" cy="0" r="38" fill="none" stroke="#ffa826" stroke-width="5" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90)"/>
-    <g id="iconDrive" fill="none" stroke="#f3efe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="-13" y="6" width="26" height="8"/><rect x="-19" y="9" width="6" height="12"/><rect x="13" y="9" width="6" height="12"/>
-      <path d="M6 6V-1"/><rect x="2" y="-6" width="9" height="5"/>
-      <path d="M-6 -12L0 -17L6 -12" stroke="#ffa826" stroke-width="2.6"/>
-      <path d="M-6 -19L0 -24L6 -19" stroke="rgba(243,239,230,.5)" stroke-width="2.2"/>
-    </g>
-    <g id="iconGrab" fill="none" stroke="#f3efe6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-      <path d="M0 -24V-11"/><path d="M0 -11L-13 -3L-9 11"/><path d="M0 -11L13 -3L9 11"/>
-      <rect x="-6" y="7" width="12" height="11" fill="#ffa826" stroke="#ffa826"/>
-    </g>
-  </svg>
-  <div class="meter-row" aria-hidden="true">
-    <span class="meter-lbl" id="meterLbl">FORWARD</span>
-    <div class="bars" id="bars"><span class="thresh"></span></div>
+  <div class="dock">
+    <svg class="cue-ring" id="cueRing" viewBox="-48 -48 96 96" aria-hidden="true">
+      <circle cx="0" cy="0" r="38" fill="rgba(6,5,4,.58)" stroke="rgba(243,239,230,.24)" stroke-width="5"/>
+      <circle id="ringArc" cx="0" cy="0" r="38" fill="none" stroke="#ffa826" stroke-width="5" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90)"/>
+      <g id="iconDrive" fill="none" stroke="#f3efe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-13" y="6" width="26" height="8"/><rect x="-19" y="9" width="6" height="12"/><rect x="13" y="9" width="6" height="12"/>
+        <path d="M6 6V-1"/><rect x="2" y="-6" width="9" height="5"/>
+        <path d="M-6 -12L0 -17L6 -12" stroke="#ffa826" stroke-width="2.6"/>
+        <path d="M-6 -19L0 -24L6 -19" stroke="rgba(243,239,230,.5)" stroke-width="2.2"/>
+      </g>
+      <g id="iconGrab" fill="none" stroke="#f3efe6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M0 -24V-11"/><path d="M0 -11L-13 -3L-9 11"/><path d="M0 -11L13 -3L9 11"/>
+        <rect x="-6" y="7" width="12" height="11" fill="#ffa826" stroke="#ffa826"/>
+      </g>
+    </svg>
+    <div class="meter-row" aria-hidden="true">
+      <span class="meter-lbl" id="meterLbl">FORWARD</span>
+      <div class="bars" id="bars"><span class="thresh"></span></div>
+    </div>
+    <button class="hold-btn" id="holdBtn" type="button">HOLD: THINK FORWARD (SPACE / ↑)</button>
   </div>
-  <button class="hold-btn" id="holdBtn" type="button">HOLD: THINK FORWARD (SPACE / ↑)</button>
 </div>
 
 <div class="terminal" id="terminal" role="group" aria-label="Recovery Log memory check">
@@ -257,16 +220,13 @@ body.playing .play-ui{display:flex}
       arc = document.getElementById('clockArc'),
       count = document.getElementById('count'),
       ringArc = document.getElementById('ringArc'),
-      phaseHead = document.getElementById('phaseHead'),
-      phaseSub = document.getElementById('phaseSub'),
       landmarkTag = document.getElementById('landmarkTag'),
       meterLbl = document.getElementById('meterLbl'),
       holdBtn = document.getElementById('holdBtn'),
       iconDrive = document.getElementById('iconDrive'),
       iconGrab = document.getElementById('iconGrab'),
       terminal = document.getElementById('terminal'),
-      barsEl = document.getElementById('bars'),
-      eds = [document.getElementById('ed1'), document.getElementById('ed2'), document.getElementById('ed3')];
+      barsEl = document.getElementById('bars');
 
   var CIRC = 2 * Math.PI * 9, RING = 2 * Math.PI * 38;
   arc.style.strokeDasharray = String(CIRC);
@@ -284,19 +244,19 @@ body.playing .play-ui{display:flex}
   function setPhase(p){
     phase = p; signal = 0; progress = 0; setRing(0); holding = false; holdBtn.classList.remove('down');
     if (p === 1) {
+      cam.classList.remove('grab');
+      cam.style.transform = 'scale(1) translate3d(0,0,0)';
       count.textContent = 'LINK 1 / 3 · DRIVE';
       landmarkTag.textContent = targetLandmark === 'rover' ? 'LANDMARK AHEAD: OLD ROVER' : 'LANDMARK AHEAD: HELICOPTER';
-      phaseHead.textContent = 'LEAN + THINK FORWARD';
-      phaseSub.textContent = 'HOLD SIGNAL ABOVE THE AMBER MARK';
       meterLbl.textContent = 'FORWARD';
       holdBtn.textContent = 'HOLD: THINK FORWARD (SPACE / ↑)';
       iconDrive.style.display = ''; iconGrab.style.display = 'none';
       terminal.classList.remove('on');
     } else if (p === 2) {
+      cam.classList.add('grab');
+      cam.style.transform = 'scale(1.02) translate3d(0,0,0)';
       count.textContent = 'LINK 2 / 3 · GRAB';
-      landmarkTag.textContent = targetLandmark === 'rover' ? 'PARACHUTE CLOTH AT OLD ROVER' : 'PARACHUTE CLOTH AT HELICOPTER';
-      phaseHead.textContent = 'RAISE BROWS · REACH OUT';
-      phaseSub.textContent = 'HOLD TO RECOVER THE PARACHUTE CLOTH';
+      landmarkTag.textContent = targetLandmark === 'rover' ? 'HARDWARE PIECE AT OLD ROVER' : 'HARDWARE PIECE AT HELICOPTER';
       meterLbl.textContent = 'GRAB';
       holdBtn.textContent = 'HOLD: REACH & GRAB (SPACE / ↑)';
       iconDrive.style.display = 'none'; iconGrab.style.display = '';
@@ -313,6 +273,7 @@ body.playing .play-ui{display:flex}
     targetLandmark = Math.random() < 0.5 ? 'rover' : 'heli';
     res.classList.remove('on', 'lose'); center.style.display = 'none';
     b.classList.remove('attract'); b.classList.add('playing');
+    cam.classList.remove('grab');
     cam.style.transform = 'scale(1) translate3d(0,0,0)';
     setPhase(1);
   }
@@ -369,12 +330,11 @@ body.playing .play-ui{display:flex}
           segs[i].classList.toggle('on', i < lit && i < 10);
           segs[i].classList.toggle('hot', i < lit && i >= 10);
         }
-        eds.forEach(function(d, k){ d.classList.toggle('lit', signal > 0.35 + k * 0.2); });
         if (signal >= 0.62) {
           progress = Math.min(1, progress + dt * (phase === 1 ? 0.56 : 0.62));
           setRing(progress);
-          var z = phase === 1 ? 1 + progress * 0.14 : 1.14 + progress * 0.08;
-          var shiftY = phase === 1 ? -progress * 10 : -10 - progress * 8;
+          var z = phase === 1 ? 1 + progress * 0.11 : 1.02 + progress * 0.09;
+          var shiftY = phase === 1 ? -progress * 8 : -progress * 6;
           cam.style.transform = 'scale(' + z.toFixed(3) + ') translate3d(0,' + shiftY.toFixed(1) + 'px,0)';
           if (progress >= 1) setPhase(phase + 1);
         }
