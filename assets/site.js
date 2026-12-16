@@ -70,6 +70,7 @@
       var b = li.querySelector('.reel-open'), d = document.createElement('div');
       d.className = 'reel-open'; d.innerHTML = b.innerHTML; b.replaceWith(d);
       var v = li.querySelector('video'); if (v) v.remove();
+      var im = li.querySelector('img'); if (im) im.loading = 'eager';
       return li;
     }
     var ringHead = ringCopy(rSlides[rSlides.length - 1]), ringTail = ringCopy(rSlides[0]);

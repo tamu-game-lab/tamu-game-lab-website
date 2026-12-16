@@ -5,7 +5,7 @@
 ## Director & Credentials
 - **Dr. Bryan Kim** (https://bryankim.org/) — Tenure-track Assistant Professor of Game Design (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity (IAC), and Core Faculty in the Ph.D. in Visual Computing & Interactive Media (VCIM).
 - **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University. Former Fortnite Battle Royale Producer at Epic Games and Founder of MeDKit.
-- **Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR/VR/MR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, and Human-Centered AI in Gaming.
+- **Expertise**: Game Design & Development, Social AI in Games, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR/VR/MR & Embodied Interaction Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, and Human-Centered AI in Gaming.
 
 ## Site Pages
 - [Home & Playable Showcase](https://tamu.games/)

@@ -64,7 +64,9 @@ def org_jsonld():
                     "Accessible Gaming",
                     "Brain-Computer Interface Games",
                     "Alzheimer's Cognitive Training Games",
-                    "AI in Gaming"
+                    "AI in Gaming",
+                    "Social AI in Games",
+                    "Embodied Interaction"
                 ]
             },
             {
@@ -171,8 +173,8 @@ def render_cabinet_dialog():
   </div>
 </dialog>"""
 
-def render_rpg_section(heading="Choose Your Path", kicker="Interactive Overworld", heading_tag="h2"):
-    focuses = ["Game Design & Dev", "Think It Rover / BCI", "Therapeutic Games", "XR & Accessibility", "Educational & AI"]
+def render_rpg_section(heading="Choose Your Path", kicker="Choose Your Interaction Mode", heading_tag="h2"):
+    focuses = ["Game Design & Dev", "Social AI in Games", "Serious & Therapeutic Games", "XR & Embodied Interaction", "Think It Rover / BCI"]
     f_html = "".join(
         f'<button type="button" class="rpg-chip" data-rfocus="{esc(f)}" aria-pressed="{"true" if i==0 else "false"}">{esc(f)}</button>'
         for i, f in enumerate(focuses)
@@ -183,25 +185,74 @@ def render_rpg_section(heading="Choose Your Path", kicker="Interactive Overworld
     <div class="rpg-shell">
       <span class="kicker">{esc(kicker)}</span>
       <{heading_tag} class="{title_cls}" id="rpg-title">{esc(heading)}</{heading_tag}>
-      <p class="section-sub">Walk into a town with <strong>WASD</strong>, arrows, or tap.</p>
-      <div class="rpg-frame" data-rpg data-rpg-prefix="TAMU Game Lab" data-scene="overworld">
+      <p class="section-sub">Explore via the <strong>RPG</strong> (WASD / tap) or switch to <strong>Spatial AR (Webcam)</strong> to dial your Sector &amp; Interest with both hands.</p>
+      <div class="rpg-frame" data-rpg data-rpg-prefix="TAMU Game Lab" data-scene="overworld" data-mode="rpg">
         <div class="rpg-hud">
           <div class="rpg-hud-left">
+            <div class="rpg-mode-sw" role="group" aria-label="Interaction mode">
+              <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="true">RPG</button>
+              <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="false">Spatial AR (Webcam)</button>
+            </div>
+            <button type="button" class="rpg-char-btn" title="Switch RPG character">Avatar: Explorer</button>
             <button type="button" class="rpg-exit" hidden>&#8592; Map</button>
             <span class="rpg-loc">OVERWORLD · GAME LAB HUB</span>
           </div>
           <div class="rpg-hud-right">
             <div class="rpg-warps" role="group" aria-label="Enter a town">
               <button type="button" class="rpg-warp" data-warp="highschool" style="--tc:#c94a38"><i></i>High School</button>
-              <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#500000"><i></i>Texas A&amp;M</button>
+              <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#c43c3c"><i></i>Texas A&amp;M</button>
               <button type="button" class="rpg-warp" data-warp="phd" style="--tc:#38bdf8"><i></i>Ph.D. City</button>
               <button type="button" class="rpg-warp" data-warp="collab" style="--tc:#f59e0b"><i></i>Foundry</button>
             </div>
+            <button type="button" class="rpg-cam-stop" hidden>Stop Camera</button>
             <span class="rpg-count" aria-live="polite">0/4</span>
           </div>
         </div>
         <div class="rpg-viewport">
-          <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Top-down interactive world with four enterable towns: High School, Texas A&amp;M, Ph.D. City, and Collaborator Foundry. Use WASD, arrow keys, or tap to enter."></canvas>
+          <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Interactive Choose Your Path world supporting RPG exploration and Two-Hand Spatial AR webcam tracking"></canvas>
+          <div class="rpg-ar-gate" hidden>
+            <div class="rpg-ar-card">
+              <span class="rpg-ar-kicker">Embodied Interaction · Two-Hand Rhythm Wheel</span>
+              <h3>Spatial Hand AR Interface</h3>
+              <p>See yourself live in the center. Raise <strong>both hands</strong> (thumb, index &amp; middle) to unlock the rotating <strong>Left Sector</strong> and <strong>Right Interest</strong> wheels. Rotate each hand to choose, then bring both hands together for <strong>3 · 2 · 1</strong> to launch your links. Runs 100% locally in your browser.</p>
+              <div class="rpg-ar-btns">
+                <button type="button" class="rpg-act-pri rpg-ar-start">Enable Webcam (2-Hand Tracking)</button>
+                <button type="button" class="rpg-act-sec rpg-ar-sim">Try Interactive Sim (No Camera)</button>
+              </div>
+              <p class="rpg-ar-err" hidden></p>
+            </div>
+          </div>
+          <div class="rpg-sim-bar" hidden>
+            <div class="rpg-sim-grp">
+              <span class="rpg-sim-lbl">Left · Sector</span>
+              <button type="button" class="rpg-sim-btn" data-sim-l="-1" aria-label="Previous sector">&#9650;</button>
+              <button type="button" class="rpg-sim-btn" data-sim-l="1" aria-label="Next sector">&#9660;</button>
+            </div>
+            <button type="button" class="rpg-sim-clap">Hold: Close Hands Together (3·2·1)</button>
+            <div class="rpg-sim-grp">
+              <span class="rpg-sim-lbl">Right · Interest</span>
+              <button type="button" class="rpg-sim-btn" data-sim-r="-1" aria-label="Previous interest">&#9650;</button>
+              <button type="button" class="rpg-sim-btn" data-sim-r="1" aria-label="Next interest">&#9660;</button>
+            </div>
+          </div>
+          <div class="rpg-ar-launch" hidden>
+            <div class="rpg-ar-launch-top">
+              <div>
+                <span class="rpg-ar-launch-kicker">Locked Combo · Ready to Launch</span>
+                <strong class="rpg-ar-launch-title"></strong>
+              </div>
+              <button type="button" class="rpg-ar-launch-reset">&#8634; Dial Another</button>
+            </div>
+            <p class="rpg-ar-launch-line"></p>
+            <div class="rpg-ar-launch-links"></div>
+            <div class="rpg-ar-launch-foot">
+              <span class="rpg-ar-launch-subj"></span>
+              <div class="rpg-actions">
+                <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Open Email Draft</a>
+                <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy Template</button>
+              </div>
+            </div>
+          </div>
           <div class="rpg-dlg" hidden>
             <div class="rpg-dlg-top">
               <div class="rpg-dlg-title">
@@ -292,21 +343,11 @@ def render_shell(title, description, canonical_path, active_nav, body_html, base
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="uni-bar">
-  <div class="wrap uni-inner">
-    <a href="{SITE['universityUrl']}">Texas A&amp;M University</a>
-    <a href="{SITE['collegeUrl']}" title="{esc(SITE['college'])}">PVFA · College of Performance, Visualization &amp; Fine Arts</a>
-  </div>
-</div>
-
 <header class="masthead">
   <div class="wrap mast-inner">
     <a class="lockup" href="{base or './'}" aria-label="Texas A&amp;M Game Lab home">
-      <img src="{base}assets/logo.png" alt="Texas A&amp;M Game Lab logo" width="40" height="40">
-      <span class="lockup-text">
-        <span class="lockup-title">Texas A&amp;M Game Lab</span>
-        <span class="lockup-sub">TAMU Game Design &amp; XR Research</span>
-      </span>
+      <img src="{base}assets/logo.png" alt="Texas A&amp;M Game Lab logo" width="34" height="34">
+      <span class="lockup-title">Texas A&amp;M Game Lab</span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="{base or './'}"{nav_attr('home')}>Home</a>
@@ -392,18 +433,20 @@ def build_home():
         stops_html.append(f'<li><button class="stop" type="button" data-go="{i}" style="--c:{p["color"]}"><span class="dot" aria-hidden="true"></span><span class="stop-name">{esc(p["title"])}</span></button></li>')
 
     pillars_html = "".join(f"""<a class="pillar" href="projects/?track={esc(pl['filter'])}" style="--c:{pl['color']}">
+  <span class="pillar-num" aria-hidden="true">0{idx + 1}</span>
   <h3>{esc(pl['title'])}</h3>
   <p>{esc(pl['summary'])}</p>
   <span class="pillar-foot">Explore &#8594;</span>
-</a>""" for pl in D["pillars"])
+</a>""" for idx, pl in enumerate(D["pillars"]))
 
-    body = f"""<section class="stage" id="hero-stage" style="--active-c:{PROJECTS[0]['color']}" aria-labelledby="home-title">
+    body = f"""<section class="hero-editorial" aria-labelledby="home-title">
   <div class="wrap hero">
-    <span class="kicker">Texas A&amp;M University · PVFA</span>
-    <h1 id="home-title" class="page-title">Texas A&amp;M Game Lab</h1>
+    <h1 id="home-title" class="page-title">Game Design, Serious Games, XR &amp; AI</h1>
     <p class="tag">{esc(SITE['heroLead'])}</p>
   </div>
+</section>
 
+<section class="stage cinema-stage" id="hero-stage" style="--active-c:{PROJECTS[0]['color']}" aria-label="Featured Game Lab showcase">
   <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="Featured Texas A&amp;M Game Lab projects">
     <div class="reel-wrap">
       <button class="reel-arrow reel-prev" id="reel-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
@@ -418,10 +461,10 @@ def build_home():
           <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1l8.5 5-8.5 5z" fill="currentColor"/></svg>
         </button>
       </div>
-      <div class="cta-row">
-        <a class="btn" href="projects/">Explore All {len(PROJECTS)} Projects</a>
-        <a class="btn btn-ghost" href="about/">Courses &amp; Lab</a>
-        <a class="link-quiet" href="#connect-map">Walk the Map &#8595;</a>
+      <div class="cta-row cinema-ctas">
+        <a class="btn btn-light" href="projects/">Explore All {len(PROJECTS)} Projects</a>
+        <a class="btn btn-cinema-ghost" href="about/">Courses &amp; Lab</a>
+        <a class="link-cinema" href="#connect-map">Walk the Map &#8595;</a>
       </div>
     </div>
   </div>
@@ -437,7 +480,7 @@ def build_home():
   </div>
 </section>
 
-{render_rpg_section("Choose Your Path", "The Finale · Walk to Any Town")}
+{render_rpg_section("Choose Your Path", "Interactive 2.5D Hub · Walk to Any District")}
 """
     write_file("index.html", render_shell(
         title="Texas A&M Game Lab — TAMU Game Design, Serious Games & XR Research",
@@ -778,7 +821,7 @@ Sitemap: {SITE['url']}/sitemap.xml
 ## Director & Credentials
 - **Dr. Bryan Kim** (https://bryankim.org/) — Tenure-track Assistant Professor of Game Design (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity (IAC), and Core Faculty in the Ph.D. in Visual Computing & Interactive Media (VCIM).
 - **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University. Former Fortnite Battle Royale Producer at Epic Games and Founder of MeDKit.
-- **Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR/VR/MR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, and Human-Centered AI in Gaming.
+- **Expertise**: Game Design & Development, Social AI in Games, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR/VR/MR & Embodied Interaction Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, and Human-Centered AI in Gaming.
 
 ## Site Pages
 - [Home & Playable Showcase]({SITE['url']}/)
