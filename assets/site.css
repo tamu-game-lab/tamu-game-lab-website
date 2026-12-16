@@ -380,32 +380,25 @@ a.chip:hover{color:var(--maroon);border-color:var(--maroon);background:var(--mar
 .rpg-canvas{display:block;width:100%;aspect-ratio:960 / 520;cursor:pointer;touch-action:manipulation}
 .rpg-canvas:focus{outline:none}
 
-/* Spatial Hand AR Opt-In Overlay */
+/* Spatial Hand AR Floating Control Bar (no obstructing modal wall) */
 .rpg-ar-gate{
-  position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(ellipse 80% 70% at 50% 45%, rgba(12,24,44,.88), rgba(7,11,20,.96));
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;padding:0 16px 22px;
 }
-.rpg-ar-card{
-  max-width:520px;padding:24px 26px 22px;border-radius:8px;text-align:center;
-  background:rgba(13,20,34,.94);color:#f1f5f9;
-  border:1px solid rgba(56,189,248,.34);box-shadow:0 24px 56px rgba(0,0,0,.55);
+.rpg-ar-gate[hidden]{display:none}
+.rpg-ar-bar{
+  pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:10px;
+  background:rgba(8,16,30,.86);border:1px solid rgba(56,189,248,.38);
+  box-shadow:0 14px 36px rgba(0,0,0,.48);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-.rpg-ar-kicker{
-  display:block;font-family:var(--display);font-weight:600;font-size:.74rem;
-  letter-spacing:.16em;text-transform:uppercase;color:#38bdf8;
-}
-.rpg-ar-card h3{
-  margin-top:6px;font-family:var(--display);font-weight:600;font-size:1.45rem;
-  letter-spacing:.04em;text-transform:uppercase;color:#ffffff;
-}
-.rpg-ar-card p{margin-top:9px;font-size:.9rem;line-height:1.55;color:#cbd5e1}
-.rpg-ar-btns{margin-top:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.rpg-ar-btns{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
 .rpg-ar-start{background:#38bdf8;color:#08101e;border:0;cursor:pointer}
 .rpg-ar-start:hover{background:#7dd3fc}
 .rpg-ar-sim{color:#e2e8f0;border-color:rgba(255,255,255,.28)}
 .rpg-ar-sim:hover{border-color:#38bdf8;color:#fff}
-.rpg-ar-err{margin-top:12px;font-size:.82rem;color:#fca5a5}
+.rpg-ar-err{margin:0;font-size:.78rem;color:#fca5a5}
 
 /* Interactive Sim Control Strip (visible only in No-Camera Sim mode) */
 .rpg-sim-bar{

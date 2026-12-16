@@ -173,32 +173,32 @@ def render_cabinet_dialog():
   </div>
 </dialog>"""
 
-def render_rpg_section(heading="Choose Your Path", kicker="Choose Your Interaction Mode", heading_tag="h2"):
+def render_rpg_section(heading="Choose Your Path", kicker="", heading_tag="h2", autostart=False):
     focuses = ["Game Design & Dev", "Social AI in Games", "Serious & Therapeutic Games", "XR & Embodied Interaction", "Think It Rover / BCI"]
     f_html = "".join(
         f'<button type="button" class="rpg-chip" data-rfocus="{esc(f)}" aria-pressed="{"true" if i==0 else "false"}">{esc(f)}</button>'
         for i, f in enumerate(focuses)
     )
     title_cls = "page-title" if heading_tag == "h1" else "section-h"
+    kicker_html = f'\n      <span class="kicker">{esc(kicker)}</span>' if kicker else ""
+    auto_attr = ' data-rpg-autostart="1"' if autostart else ""
     return f"""<section class="rpg-section" id="connect-map" aria-labelledby="rpg-title">
   <div class="wrap">
-    <div class="rpg-shell">
-      <span class="kicker">{esc(kicker)}</span>
+    <div class="rpg-shell">{kicker_html}
       <{heading_tag} class="{title_cls}" id="rpg-title">{esc(heading)}</{heading_tag}>
-      <p class="section-sub">Explore via the <strong>RPG</strong> (WASD / tap) or switch to <strong>Spatial AR (Webcam)</strong> to dial your Sector &amp; Interest with both hands.</p>
-      <div class="rpg-frame" data-rpg data-rpg-prefix="TAMU Game Lab" data-scene="overworld" data-mode="rpg">
+      <div class="rpg-frame" data-rpg{auto_attr} data-rpg-prefix="TAMU Game Lab" data-scene="overworld" data-mode="ar">
         <div class="rpg-hud">
           <div class="rpg-hud-left">
             <div class="rpg-mode-sw" role="group" aria-label="Interaction mode">
-              <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="true">RPG</button>
-              <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="false">Spatial AR (Webcam)</button>
+              <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="true">Spatial AR</button>
+              <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="false">RPG</button>
             </div>
-            <button type="button" class="rpg-char-btn" title="Switch RPG character">Avatar: Explorer</button>
+            <button type="button" class="rpg-char-btn" title="Switch RPG character" hidden>Avatar: Explorer</button>
             <button type="button" class="rpg-exit" hidden>&#8592; Map</button>
-            <span class="rpg-loc">OVERWORLD · GAME LAB HUB</span>
+            <span class="rpg-loc">SPATIAL AR</span>
           </div>
           <div class="rpg-hud-right">
-            <div class="rpg-warps" role="group" aria-label="Enter a town">
+            <div class="rpg-warps" role="group" aria-label="Enter a town" hidden>
               <button type="button" class="rpg-warp" data-warp="highschool" style="--tc:#c94a38"><i></i>High School</button>
               <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#c43c3c"><i></i>Texas A&amp;M</button>
               <button type="button" class="rpg-warp" data-warp="phd" style="--tc:#38bdf8"><i></i>Ph.D. City</button>
@@ -209,47 +209,39 @@ def render_rpg_section(heading="Choose Your Path", kicker="Choose Your Interacti
           </div>
         </div>
         <div class="rpg-viewport">
-          <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Interactive Choose Your Path world supporting RPG exploration and Two-Hand Spatial AR webcam tracking"></canvas>
-          <div class="rpg-ar-gate" hidden>
-            <div class="rpg-ar-card">
-              <span class="rpg-ar-kicker">Embodied Interaction · Two-Hand Rhythm Wheel</span>
-              <h3>Spatial Hand AR Interface</h3>
-              <p>See yourself live in the center. Raise <strong>both hands</strong> (thumb, index &amp; middle) to unlock the rotating <strong>Left Sector</strong> and <strong>Right Interest</strong> wheels. Rotate each hand to choose, then bring both hands together for <strong>3 · 2 · 1</strong> to launch your links. Runs 100% locally in your browser.</p>
+          <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Choose Your Path: Spatial AR and RPG"></canvas>
+          <div class="rpg-ar-gate">
+            <div class="rpg-ar-bar">
               <div class="rpg-ar-btns">
-                <button type="button" class="rpg-act-pri rpg-ar-start">Enable Webcam (2-Hand Tracking)</button>
-                <button type="button" class="rpg-act-sec rpg-ar-sim">Try Interactive Sim (No Camera)</button>
+                <button type="button" class="rpg-act-pri rpg-ar-start">Start Camera</button>
+                <button type="button" class="rpg-act-sec rpg-ar-sim">Sim</button>
               </div>
               <p class="rpg-ar-err" hidden></p>
             </div>
           </div>
           <div class="rpg-sim-bar" hidden>
             <div class="rpg-sim-grp">
-              <span class="rpg-sim-lbl">Left · Sector</span>
+              <span class="rpg-sim-lbl">Sector</span>
               <button type="button" class="rpg-sim-btn" data-sim-l="-1" aria-label="Previous sector">&#9650;</button>
               <button type="button" class="rpg-sim-btn" data-sim-l="1" aria-label="Next sector">&#9660;</button>
             </div>
-            <button type="button" class="rpg-sim-clap">Hold: Close Hands Together (3·2·1)</button>
+            <button type="button" class="rpg-sim-clap">Hold: Close Hands</button>
             <div class="rpg-sim-grp">
-              <span class="rpg-sim-lbl">Right · Interest</span>
+              <span class="rpg-sim-lbl">Interest</span>
               <button type="button" class="rpg-sim-btn" data-sim-r="-1" aria-label="Previous interest">&#9650;</button>
               <button type="button" class="rpg-sim-btn" data-sim-r="1" aria-label="Next interest">&#9660;</button>
             </div>
           </div>
           <div class="rpg-ar-launch" hidden>
             <div class="rpg-ar-launch-top">
-              <div>
-                <span class="rpg-ar-launch-kicker">Locked Combo · Ready to Launch</span>
-                <strong class="rpg-ar-launch-title"></strong>
-              </div>
-              <button type="button" class="rpg-ar-launch-reset">&#8634; Dial Another</button>
+              <strong class="rpg-ar-launch-title"></strong>
+              <button type="button" class="rpg-ar-launch-reset">&#8634; Again</button>
             </div>
-            <p class="rpg-ar-launch-line"></p>
             <div class="rpg-ar-launch-links"></div>
             <div class="rpg-ar-launch-foot">
-              <span class="rpg-ar-launch-subj"></span>
               <div class="rpg-actions">
-                <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Open Email Draft</a>
-                <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy Template</button>
+                <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Email</a>
+                <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy</button>
               </div>
             </div>
           </div>
@@ -480,7 +472,7 @@ def build_home():
   </div>
 </section>
 
-{render_rpg_section("Choose Your Path", "Interactive 2.5D Hub · Walk to Any District")}
+{render_rpg_section("Choose Your Path")}
 """
     write_file("index.html", render_shell(
         title="Texas A&M Game Lab — TAMU Game Design, Serious Games & XR Research",
@@ -750,7 +742,7 @@ def build_connect():
     body = f"""<div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Connect</span></nav>
 </div>
-{render_rpg_section("Choose Your Path", "Texas A&M Game Lab · Interactive Overworld", heading_tag="h1")}
+{render_rpg_section("Choose Your Path", "", heading_tag="h1", autostart=True)}
 <section class="section-pad" aria-labelledby="links-h">
   <div class="wrap" style="text-align:center">
     <h2 class="section-h" id="links-h">More Links</h2>
